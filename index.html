@@ -1,3 +1,923 @@
-<hi> DORÉ is a modern personalized gifting website offering customized gifts, elegant gift hampers, and meaningful keepsakes for every special occasion.</hi>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DORÉ | Make Every Moment Golden – Personalized Gifts in Nepal</title>
+<meta name="description" content="DORÉ is a premium personalized gifting brand in Nepal. Custom photo frames, mugs, keychains, memory albums and curated gift hampers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   1. DESIGN TOKENS
+   ========================================================== */
+:root{
+  --ivory:#FBF7F0; --ivory-2:#F5EEE2; --beige:#E9DFCE; --gold:#C9A66B; --gold-d:#A8864D;
+  --blush:#E8CFC6; --blush-l:#F4E6E0; --espresso:#3B2A22; --espresso-2:#5A463B; --muted:#8A7A6E;
+  --white:#fff; --line:#E6DCCB; --ok:#5C8A62;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --radius:14px; --shadow:0 10px 40px rgba(59,42,34,.08); --shadow-h:0 18px 50px rgba(59,42,34,.16);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--ivory);color:var(--espresso);line-height:1.65;font-weight:400;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:.95rem}
+ul{list-style:none}
+.container{width:min(1240px,92%);margin-inline:auto}
+section{padding:92px 0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.15;color:var(--espresso)}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d);font-weight:500;display:block;margin-bottom:12px}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 54px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem)}
+.sec-head p{color:var(--muted);margin-top:12px}
+.sec-head .rule{width:60px;height:1px;background:var(--gold);margin:18px auto 0;position:relative}
+.sec-head .rule::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.55rem;color:var(--gold);background:var(--ivory);padding:0 8px}
 
-<hi> We offer personalized photo frames, custom mugs,gift boxes,momory albums and thoughtful gifts mad with love for your special people  </hi>
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:50px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:all .35s var(--ease)}
+.btn-dark{background:var(--espresso);color:var(--ivory)}
+.btn-dark:hover{background:var(--gold-d);transform:translateY(-2px);box-shadow:0 8px 22px rgba(168,134,77,.35)}
+.btn-gold{background:var(--gold);color:var(--white)}
+.btn-gold:hover{background:var(--espresso);transform:translateY(-2px)}
+.btn-line{border:1px solid var(--espresso);color:var(--espresso)}
+.btn-line:hover{background:var(--espresso);color:var(--ivory)}
+.btn-block{width:100%}
+
+/* ==========================================================
+   2. ANNOUNCEMENT BAR + HEADER
+   ========================================================== */
+.announce{background:var(--espresso);color:var(--beige);font-size:.78rem;letter-spacing:.08em;text-align:center;padding:9px 0;position:relative;overflow:hidden;height:36px}
+.announce span{position:absolute;left:0;right:0;opacity:0;transform:translateY(12px);transition:all .6s var(--ease)}
+.announce span.on{opacity:1;transform:none}
+.announce b{color:var(--gold);font-weight:500}
+header{position:sticky;top:0;z-index:100;background:rgba(251,247,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 30px rgba(59,42,34,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo{font-family:var(--serif);font-size:2rem;letter-spacing:.22em;font-weight:600;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:.5rem;letter-spacing:.34em;color:var(--gold-d);font-weight:400;margin-top:4px;text-transform:uppercase}
+.nav-links{display:flex;gap:34px}
+.nav-links a{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:6px 0;font-weight:500}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .3s}
+.icon-btn:hover{background:var(--beige)}
+.icon-btn svg{width:21px;height:21px;stroke:var(--espresso);fill:none;stroke-width:1.5}
+.badge{position:absolute;top:4px;right:3px;background:var(--gold-d);color:#fff;font-size:.65rem;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:600;transition:transform .3s}
+.badge.pop{transform:scale(1.35)}
+.menu-btn{display:none}
+.mobile-nav{position:fixed;inset:0 0 0 auto;width:min(340px,86vw);background:var(--ivory);z-index:300;transform:translateX(100%);transition:transform .45s var(--ease);padding:28px;display:flex;flex-direction:column;gap:4px;box-shadow:-20px 0 60px rgba(0,0,0,.15)}
+.mobile-nav.open{transform:none}
+.mobile-nav .close-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.mobile-nav a{font-family:var(--serif);font-size:1.7rem;padding:10px 0;border-bottom:1px solid var(--line)}
+.overlay{position:fixed;inset:0;background:rgba(59,42,34,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.4s;z-index:250}
+.overlay.on{opacity:1;visibility:visible}
+
+/* Search panel */
+.search-panel{position:absolute;left:0;right:0;top:100%;background:var(--ivory);border-bottom:1px solid var(--line);padding:22px 0;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.35s var(--ease)}
+.search-panel.on{transform:none;opacity:1;visibility:visible}
+.search-box{display:flex;gap:12px;align-items:center;border:1px solid var(--gold);border-radius:50px;padding:6px 8px 6px 24px;background:#fff}
+.search-box input{flex:1;border:none;outline:none;background:none;padding:10px 0}
+
+/* ==========================================================
+   3. HERO
+   ========================================================== */
+.hero{padding:0;background:linear-gradient(120deg,var(--ivory-2),var(--blush-l));position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:calc(100vh - 114px);max-height:780px;gap:50px;padding:50px 0}
+.hero-text h1{font-size:clamp(2.8rem,6.2vw,5.4rem);font-weight:500;letter-spacing:-.01em}
+.hero-text h1 em{color:var(--gold-d);font-style:italic}
+.hero-text p{color:var(--espresso-2);max-width:470px;margin:22px 0 34px;font-size:1.05rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:38px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(168,134,77,.3)}
+.hero-stats b{font-family:var(--serif);font-size:2rem;display:block;font-weight:600}
+.hero-stats span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-visual{position:relative;height:100%;min-height:440px}
+.hero-img{position:absolute;border-radius:200px 200px 16px 16px;overflow:hidden;box-shadow:var(--shadow-h);background:var(--blush)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img.a{width:62%;height:92%;right:0;top:0;animation:float 7s ease-in-out infinite}
+.hero-img.b{width:42%;height:48%;left:0;bottom:0;border-radius:16px 100px 16px 16px;border:6px solid var(--ivory);animation:float 8s ease-in-out infinite reverse}
+.hero-tag{position:absolute;left:6%;top:12%;background:#fff;padding:14px 20px;border-radius:12px;box-shadow:var(--shadow);font-size:.82rem;z-index:3;animation:float 6s ease-in-out infinite}
+.hero-tag b{font-family:var(--serif);font-size:1.15rem;display:block;color:var(--gold-d)}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* Marquee strip */
+.marquee{background:var(--espresso);color:var(--beige);padding:18px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 32s linear infinite;font-family:var(--serif);font-size:1.3rem;font-style:italic}
+.marquee span{margin:0 28px;color:var(--gold)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Trust row */
+.trust{padding:46px 0;background:#fff;border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust-item{display:flex;gap:14px;align-items:center}
+.trust-item .ic{font-size:1.7rem;width:54px;height:54px;border-radius:50%;background:var(--blush-l);display:grid;place-items:center;flex-shrink:0}
+.trust-item h4{font-family:var(--sans);font-size:.88rem;font-weight:500;letter-spacing:.04em}
+.trust-item p{font-size:.8rem;color:var(--muted);line-height:1.4}
+
+/* ==========================================================
+   4. CATEGORIES & OCCASIONS
+   ========================================================== */
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.cat-card{text-align:center;cursor:pointer;group:cat}
+.cat-card .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--line);position:relative;background:var(--beige);transition:all .5s var(--ease)}
+.cat-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cat-card:hover .ph{border-color:var(--gold);box-shadow:var(--shadow-h);transform:translateY(-6px)}
+.cat-card:hover img{transform:scale(1.1)}
+.cat-card h3{font-size:1.3rem;margin-top:16px}
+.cat-card span{font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.occ{background:var(--ivory-2)}
+.occ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.occ-card{position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;cursor:pointer;background:var(--blush)}
+.occ-card img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.occ-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(59,42,34,.78),transparent 58%)}
+.occ-card:hover img{transform:scale(1.08)}
+.occ-card .info{position:absolute;left:24px;right:24px;bottom:24px;color:#fff;z-index:2}
+.occ-card h3{color:#fff;font-size:1.7rem}
+.occ-card p{font-size:.82rem;opacity:.85;margin:4px 0 10px}
+.occ-card .go{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:2px;color:var(--gold)}
+
+/* ==========================================================
+   5. PRODUCTS
+   ========================================================== */
+.shop-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 20px;border:1px solid var(--line);border-radius:50px;font-size:.78rem;letter-spacing:.08em;background:#fff;transition:all .3s}
+.chip:hover{border-color:var(--gold)}
+.chip.active{background:var(--espresso);color:var(--ivory);border-color:var(--espresso)}
+.sort{display:flex;align-items:center;gap:10px;font-size:.85rem}
+.sort select{padding:10px 16px;border:1px solid var(--line);border-radius:50px;background:#fff;outline:none}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.p-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid transparent;transition:all .45s var(--ease);display:flex;flex-direction:column;animation:fadeUp .6s var(--ease) both}
+.p-card:hover{box-shadow:var(--shadow-h);transform:translateY(-6px);border-color:var(--beige)}
+.p-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--blush-l);cursor:pointer}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.p-card:hover .p-img img{transform:scale(1.08)}
+.p-badge{position:absolute;top:14px;left:14px;background:var(--espresso);color:var(--ivory);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:50px;z-index:2}
+.p-badge.sale{background:var(--gold-d)}
+.p-quick{position:absolute;left:14px;right:14px;bottom:-60px;background:rgba(255,255,255,.95);padding:11px;border-radius:50px;text-align:center;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:bottom .4s var(--ease);z-index:2}
+.p-card:hover .p-quick{bottom:14px}
+.p-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.p-cat{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.p-body h3{font-size:1.35rem;margin:5px 0;cursor:pointer;line-height:1.2}
+.p-body h3:hover{color:var(--gold-d)}
+.stars{color:var(--gold);font-size:.82rem;letter-spacing:2px}
+.stars small{color:var(--muted);letter-spacing:0;margin-left:6px;font-size:.75rem}
+.p-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;gap:8px}
+.price{font-weight:500;font-size:1.05rem}
+.price s{color:var(--muted);font-size:.8rem;font-weight:300;margin-left:6px}
+.add-btn{width:42px;height:42px;border-radius:50%;background:var(--espresso);color:#fff;display:grid;place-items:center;font-size:1.3rem;transition:all .3s;flex-shrink:0}
+.add-btn:hover{background:var(--gold-d);transform:rotate(90deg)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ==========================================================
+   6. PERSONALIZE BANNER, HAMPERS
+   ========================================================== */
+.personalize{background:var(--espresso);color:var(--ivory);position:relative;overflow:hidden}
+.personalize h2{color:var(--ivory)}
+.pz-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.pz-text p{color:var(--beige);margin:18px 0 28px;opacity:.9}
+.steps{display:grid;gap:18px;margin-bottom:34px}
+.step{display:flex;gap:18px;align-items:flex-start}
+.step i{font-family:var(--serif);font-style:normal;font-size:1.5rem;color:var(--gold);width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.step h4{font-family:var(--sans);font-size:.95rem;color:var(--ivory);font-weight:500}
+.step p{margin:2px 0 0;font-size:.85rem;opacity:.75}
+.pz-visual{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pz-visual div{border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;background:var(--espresso-2)}
+.pz-visual div:nth-child(2){transform:translateY(34px)}
+.pz-visual img{width:100%;height:100%;object-fit:cover}
+.hamper-feature{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:34px}
+.hamper-feature .img{min-height:420px;background:var(--blush)}
+.hamper-feature .img img{width:100%;height:100%;object-fit:cover}
+.hamper-feature .txt{padding:60px 54px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hamper-feature h3{font-size:2.5rem;margin:6px 0 14px}
+.hamper-feature p{color:var(--muted);margin-bottom:18px}
+.hamper-feature ul{margin-bottom:26px;display:grid;gap:6px;font-size:.92rem}
+.hamper-feature li::before{content:"✦ ";color:var(--gold)}
+
+/* ==========================================================
+   7. REVIEWS, STORY, INSTAGRAM, NEWSLETTER
+   ========================================================== */
+.reviews{background:var(--blush-l)}
+.rev-wrap{position:relative;overflow:hidden}
+.rev-track{display:flex;transition:transform .7s var(--ease)}
+.rev-slide{min-width:33.333%;padding:0 12px}
+.rev-card{background:#fff;padding:34px 30px;border-radius:var(--radius);height:100%;box-shadow:var(--shadow)}
+.rev-card p{font-family:var(--serif);font-size:1.25rem;line-height:1.45;margin:14px 0 22px;font-style:italic}
+.rev-by{display:flex;align-items:center;gap:12px;font-size:.85rem}
+.rev-by .av{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.2rem}
+.rev-by small{color:var(--muted);display:block}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:30px}
+.dots button{width:9px;height:9px;border-radius:50%;background:var(--beige);transition:all .3s}
+.dots button.on{background:var(--gold-d);width:28px;border-radius:6px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-img{position:relative}
+.story-img .main{border-radius:200px 200px 16px 16px;overflow:hidden;aspect-ratio:4/5;background:var(--blush)}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.story-img .seal{position:absolute;right:-20px;bottom:40px;width:130px;height:130px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:1.05rem;line-height:1.2;box-shadow:var(--shadow-h);animation:spin 20s linear infinite}
+.story-img .seal span{animation:spin 20s linear infinite reverse;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story-text h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:20px}
+.story-text p{color:var(--espresso-2);margin-bottom:16px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:30px 0 34px}
+.values div{border-top:1px solid var(--gold);padding-top:14px}
+.values b{font-family:var(--serif);font-size:1.25rem;display:block;font-weight:600}
+.values span{font-size:.82rem;color:var(--muted)}
+.insta{background:var(--ivory-2);padding-bottom:0}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr)}
+.insta-item{aspect-ratio:1;position:relative;overflow:hidden;background:var(--blush);cursor:pointer}
+.insta-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.insta-item::after{content:"♡  View on Instagram";position:absolute;inset:0;background:rgba(59,42,34,.6);color:#fff;display:grid;place-items:center;font-size:.8rem;letter-spacing:.1em;opacity:0;transition:.4s}
+.insta-item:hover::after{opacity:1}
+.insta-item:hover img{transform:scale(1.1)}
+.newsletter{background:linear-gradient(135deg,var(--blush),var(--beige));text-align:center}
+.newsletter h2{font-size:clamp(2rem,4vw,3rem)}
+.newsletter p{margin:12px auto 30px;max-width:480px;color:var(--espresso-2)}
+.nl-form{display:flex;max-width:500px;margin:0 auto;background:#fff;border-radius:50px;padding:6px;box-shadow:var(--shadow)}
+.nl-form input{flex:1;border:none;outline:none;padding:0 22px;background:none;min-width:0}
+
+/* ==========================================================
+   8. CONTACT + FOOTER
+   ========================================================== */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.contact-info h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+.contact-info>p{color:var(--muted);margin-bottom:30px}
+.c-item{display:flex;gap:16px;margin-bottom:22px}
+.c-item .ic{width:48px;height:48px;border-radius:50%;background:var(--blush-l);display:grid;place-items:center;flex-shrink:0}
+.c-item h4{font-family:var(--sans);font-size:.9rem;font-weight:500}
+.c-item p{font-size:.88rem;color:var(--muted)}
+.form-card{background:#fff;padding:40px;border-radius:20px;box-shadow:var(--shadow)}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px;color:var(--espresso-2);font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);outline:none;transition:.3s;color:var(--espresso)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(201,166,107,.15)}
+.field textarea{resize:vertical;min-height:110px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.err{color:#b4463c;font-size:.75rem;margin-top:4px;display:none}
+.field.bad input,.field.bad textarea,.field.bad select{border-color:#b4463c}
+.field.bad .err{display:block}
+footer{background:var(--espresso);color:var(--beige);padding:80px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:50px;padding-bottom:56px}
+footer .logo{color:var(--ivory);margin-bottom:16px;display:block}
+footer p{font-size:.88rem;opacity:.75}
+footer h4{font-family:var(--sans);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500}
+footer li{margin-bottom:10px;font-size:.9rem;opacity:.8}
+footer li a:hover{color:var(--gold);opacity:1}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:40px;height:40px;border:1px solid rgba(233,223,206,.3);border-radius:50%;display:grid;place-items:center;font-size:.8rem;transition:.3s}
+.socials a:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.pay-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pay-list span{border:1px solid rgba(233,223,206,.3);padding:5px 12px;border-radius:6px;font-size:.74rem}
+.foot-bottom{border-top:1px solid rgba(233,223,206,.15);padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem;opacity:.7}
+
+/* ==========================================================
+   9. CART DRAWER, MODALS, TOAST
+   ========================================================== */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--ivory);z-index:300;transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.15)}
+.drawer.open{transform:none}
+.drawer-head{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{font-size:1.8rem}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 28px}
+.ship-bar{background:var(--blush-l);padding:12px 16px;border-radius:10px;font-size:.82rem;margin-bottom:16px}
+.ship-bar .track{height:5px;background:#fff;border-radius:3px;margin-top:8px;overflow:hidden}
+.ship-bar .track i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.c-line{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.c-line img{width:78px;height:78px;object-fit:cover;border-radius:10px;background:var(--blush)}
+.c-line h4{font-size:1.1rem;line-height:1.2}
+.c-line .opts{font-size:.74rem;color:var(--muted);margin:3px 0;line-height:1.4}
+.c-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:50px;background:#fff}
+.qty button{width:32px;height:32px;font-size:1.1rem}
+.qty button:hover{color:var(--gold-d)}
+.qty span{min-width:26px;text-align:center;font-size:.9rem}
+.rm{font-size:.72rem;color:var(--muted);text-decoration:underline;margin-left:10px}
+.rm:hover{color:#b4463c}
+.drawer-foot{padding:22px 28px;border-top:1px solid var(--line);background:#fff}
+.promo{display:flex;gap:8px;margin-bottom:14px}
+.promo input{flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:50px;outline:none;min-width:0}
+.promo button{padding:10px 18px;border-radius:50px;background:var(--beige);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.sum{display:flex;justify-content:space-between;font-size:.9rem;padding:3px 0}
+.sum.total{font-size:1.15rem;font-weight:500;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.sum.disc{color:var(--ok)}
+.empty-cart{text-align:center;padding:70px 20px;color:var(--muted)}
+.empty-cart .big{font-size:3.4rem;margin-bottom:10px}
+.modal{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.4s}
+.modal.on{opacity:1;visibility:visible}
+.modal-bg{position:absolute;inset:0;background:rgba(59,42,34,.6);backdrop-filter:blur(4px)}
+.modal-box{position:relative;background:var(--ivory);border-radius:20px;width:min(980px,100%);max-height:92vh;overflow-y:auto;transform:translateY(30px) scale(.97);transition:.45s var(--ease)}
+.modal.on .modal-box{transform:none}
+.modal-box.sm{width:min(560px,100%)}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#fff;font-size:1.4rem;z-index:5;display:grid;place-items:center;box-shadow:var(--shadow)}
+.x:hover{background:var(--beige)}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd-img{background:var(--blush);min-height:420px}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-info{padding:44px 40px}
+.pd-info h2{font-size:2.3rem;margin:6px 0 8px}
+.pd-info .desc{color:var(--espresso-2);margin:14px 0}
+.pd-info ul.det{margin:10px 0 22px;font-size:.88rem;display:grid;gap:5px}
+.pd-info ul.det li::before{content:"✦ ";color:var(--gold)}
+.pd-info hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.pd-info h4{font-family:var(--sans);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-bottom:14px;font-weight:500}
+.pd-info .field{margin-bottom:14px}
+.check{display:flex;gap:10px;align-items:center;font-size:.88rem;margin-bottom:16px;cursor:pointer}
+.check input{accent-color:var(--gold-d);width:17px;height:17px}
+.pd-buy{display:flex;gap:12px;align-items:center}
+.pd-buy .btn{flex:1}
+.photo-prev{width:70px;height:70px;border-radius:10px;object-fit:cover;margin-top:8px;display:none;border:1px solid var(--line)}
+.demo-note{font-size:.72rem;color:var(--muted);background:var(--blush-l);padding:8px 12px;border-radius:8px;margin-top:12px;line-height:1.4}
+.co-body{padding:40px}
+.co-body h2{font-size:2.1rem;margin-bottom:6px}
+.co-body>p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.pay-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.pay-opts label{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:8px;align-items:center;font-size:.85rem;cursor:pointer;background:#fff}
+.pay-opts input{accent-color:var(--gold-d)}
+.pay-opts label:has(input:checked){border-color:var(--gold);background:var(--blush-l)}
+.success{text-align:center;padding:60px 40px}
+.success .tick{width:80px;height:80px;border-radius:50%;background:var(--gold);color:#fff;font-size:2.4rem;display:grid;place-items:center;margin:0 auto 20px;animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:scale(0)}}
+.success h2{font-size:2.4rem;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--espresso);color:var(--ivory);padding:14px 26px;border-radius:50px;font-size:.88rem;z-index:500;transition:transform .5s var(--ease);box-shadow:var(--shadow-h);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.toast b{color:var(--gold)}
+.to-top{position:fixed;right:22px;bottom:26px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#fff;z-index:90;font-size:1.2rem;opacity:0;visibility:hidden;transition:.4s;box-shadow:var(--shadow)}
+.to-top.on{opacity:1;visibility:visible}
+.to-top:hover{background:var(--espresso)}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ==========================================================
+   10. RESPONSIVE
+   ========================================================== */
+@media(max-width:1100px){
+  .p-grid{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .rev-slide{min-width:50%}
+}
+@media(max-width:900px){
+  section{padding:68px 0}
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .hero-grid{grid-template-columns:1fr;min-height:auto;max-height:none;text-align:center}
+  .hero-text p{margin-inline:auto}
+  .hero-cta,.hero-stats{justify-content:center}
+  .hero-visual{min-height:400px;order:-1}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .occ-grid{grid-template-columns:repeat(2,1fr)}
+  .pz-grid,.story-grid,.contact-grid,.hamper-feature,.pd{grid-template-columns:1fr}
+  .story-grid{gap:50px}
+  .hamper-feature .txt{padding:36px 28px}
+  .hamper-feature .img{min-height:300px}
+  .pd-img{min-height:300px;max-height:380px}
+  .pd-info{padding:30px 24px}
+}
+@media(max-width:640px){
+  .p-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .p-body{padding:14px 12px 16px}
+  .p-body h3{font-size:1.1rem}
+  .p-quick{display:none}
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .rev-slide{min-width:100%}
+  .row2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .values{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .form-card,.co-body{padding:26px 20px}
+  .insta-grid{grid-template-columns:repeat(2,1fr)}
+  .nav{height:68px}
+  .logo{font-size:1.6rem}
+  .pay-opts{grid-template-columns:1fr}
+  .shop-tools{flex-direction:column;align-items:stretch}
+  .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  .chip{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= ANNOUNCEMENT BAR ================= -->
+<div class="announce" id="announce">
+  <span class="on">✦ Free delivery in Kathmandu Valley on orders above <b>NPR 3,000</b> ✦</span>
+  <span>✦ Use code <b>GOLDEN10</b> for 10% off your first order ✦</span>
+  <span>✦ Same-day delivery in Kathmandu, Lalitpur &amp; Bhaktapur ✦</span>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="container nav">
+    <button class="icon-btn menu-btn" id="menuOpen" aria-label="Open menu">
+      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <a href="#home" class="logo">DORÉ<small>Make Every Moment Golden</small></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#categories">Categories</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#shop">Shop</a>
+      <a href="#hampers">Hampers</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="cartOpen" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="search-panel" id="searchPanel">
+    <div class="container">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for mugs, frames, hampers, keychains…">
+        <button class="btn btn-dark" id="searchGo" style="padding:11px 26px">Search</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<aside class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
+  <div class="close-row"><span class="logo" style="font-size:1.6rem">DORÉ</span><button class="x" id="menuClose" style="position:static">×</button></div>
+  <a href="#categories">Categories</a><a href="#occasions">Occasions</a><a href="#shop">Shop All</a>
+  <a href="#hampers">Gift Hampers</a><a href="#story">Our Story</a><a href="#contact">Contact</a>
+</aside>
+<div class="overlay" id="overlay"></div>
+
+<main id="home">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Personalized Gifting · Nepal</span>
+      <h1>Make Every Moment <em>Golden.</em></h1>
+      <p>Thoughtfully crafted keepsakes, elegant hampers and personalized gifts for the people who matter most. Made with love in Kathmandu.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-dark">Shop the Collection</a>
+        <a href="#personalize" class="btn btn-line">Personalize a Gift</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12,000+</b><span>Happy Gifters</span></div>
+        <div><b>4.9★</b><span>Avg. Rating</span></div>
+        <div><b>77</b><span>Districts Served</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-tag"><b>New: Golden Hour Hamper</b>From NPR 6,490</div>
+      <div class="hero-img a"><img data-key="hero1" alt="Luxury wrapped gift box with ribbon"></div>
+      <div class="hero-img b"><img data-key="hero2" alt="Personalized gift set"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div id="marq"></div></div>
+
+<!-- Trust row -->
+<div class="trust"><div class="container trust-grid">
+  <div class="trust-item"><div class="ic">🚚</div><div><h4>Nationwide Delivery</h4><p>Kathmandu same-day, 2–5 days elsewhere</p></div></div>
+  <div class="trust-item"><div class="ic">✍️</div><div><h4>Made Just For You</h4><p>Every gift personalized by hand</p></div></div>
+  <div class="trust-item"><div class="ic">🎁</div><div><h4>Premium Gift Wrap</h4><p>Signature DORÉ ivory &amp; gold packaging</p></div></div>
+  <div class="trust-item"><div class="ic">💳</div><div><h4>Easy Payments</h4><p>COD, eSewa, Khalti, Fonepay</p></div></div>
+</div></div>
+
+<!-- ================= CATEGORIES ================= -->
+<section id="categories">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Shop by Category</span><h2>Gifts for Every Story</h2><div class="rule"></div></div>
+    <div class="cat-grid reveal" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- ================= OCCASIONS ================= -->
+<section class="occ" id="occasions">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Shop by Occasion</span><h2>Celebrate Every Occasion</h2><div class="rule"></div></div>
+    <div class="occ-grid reveal" id="occGrid"></div>
+  </div>
+</section>
+
+<!-- ================= BEST SELLERS ================= -->
+<section id="best">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Customer Favourites</span><h2>Best-Selling Gifts</h2><p>The pieces our customers order again and again.</p><div class="rule"></div></div>
+    <div class="p-grid" id="bestGrid"></div>
+  </div>
+</section>
+
+<!-- ================= PERSONALIZE ================= -->
+<section class="personalize" id="personalize">
+  <div class="container pz-grid">
+    <div class="pz-text reveal">
+      <span class="eyebrow">Personalized Gifts</span>
+      <h2>Your Story, Beautifully Engraved</h2>
+      <p>Add names, dates, messages or your favourite photograph. Our artisans in Kathmandu craft each piece by hand, so no two gifts are ever the same.</p>
+      <div class="steps">
+        <div class="step"><i>1</i><div><h4>Choose your gift</h4><p>Frames, mugs, keychains, albums and more.</p></div></div>
+        <div class="step"><i>2</i><div><h4>Add your personal touch</h4><p>Names, dates, a heartfelt note or a photo.</p></div></div>
+        <div class="step"><i>3</i><div><h4>We craft &amp; deliver</h4><p>Ready in 2–3 days, wrapped and delivered.</p></div></div>
+      </div>
+      <button class="btn btn-gold" data-filter-jump="all">Start Personalizing</button>
+    </div>
+    <div class="pz-visual reveal">
+      <div><img data-key="pz1" alt="Personalized mug"></div>
+      <div><img data-key="pz2" alt="Personalized photo frame"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section id="shop">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">The Collection</span><h2>Shop All Gifts</h2><p>Filter, search and personalize. Every piece is made to order.</p><div class="rule"></div></div>
+    <div class="shop-tools reveal">
+      <div class="filters" id="filters"></div>
+      <div class="sort"><label for="sortSel">Sort</label>
+        <select id="sortSel">
+          <option value="featured">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="p-grid" id="shopGrid"></div>
+  </div>
+</section>
+
+<!-- ================= HAMPERS ================= -->
+<section id="hampers" style="background:var(--ivory-2)">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Gift Hampers</span><h2>Curated Hampers</h2><p>Beautifully arranged, ready to gift, personalized with your message.</p><div class="rule"></div></div>
+    <div class="hamper-feature reveal">
+      <div class="img"><img data-key="hamperFeat" alt="Golden Hour luxury gift hamper"></div>
+      <div class="txt">
+        <span class="eyebrow">Signature Hamper</span>
+        <h3>The Golden Hour Hamper</h3>
+        <p>Our most loved celebration hamper, thoughtfully layered with indulgent treats and keepsakes in a keepsake wooden crate.</p>
+        <ul><li>Handmade scented candle</li><li>Premium dark chocolate box</li><li>Personalized mug &amp; greeting card</li><li>Organic Ilam tea selection</li></ul>
+        <button class="btn btn-dark" data-open="p9">View &amp; Personalize · NPR 6,490</button>
+      </div>
+    </div>
+    <div class="p-grid" id="hamperGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Kind Words</span><h2>Loved Across Nepal</h2><div class="rule"></div></div>
+    <div class="rev-wrap reveal"><div class="rev-track" id="revTrack"></div></div>
+    <div class="dots" id="revDots"></div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section id="story">
+  <div class="container story-grid">
+    <div class="story-img reveal">
+      <div class="main"><img data-key="story" alt="Handcrafted gift being wrapped"></div>
+      <div class="seal"><span>Est.<br>2019<br>Kathmandu</span></div>
+    </div>
+    <div class="story-text reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>Gifting, Made Personal</h2>
+      <p>DORÉ began in a small Kathmandu studio with one simple belief: the best gifts are not the most expensive, they are the most meaningful.</p>
+      <p>We name our brand after the French word for “golden”, because the moments we celebrate (birthdays, anniversaries, new beginnings) deserve to shine. Today our team of artisans and designers handcraft thousands of personalized gifts for families across Nepal and for loved ones abroad.</p>
+      <div class="values">
+        <div><b>Handcrafted</b><span>Made to order, never mass produced.</span></div>
+        <div><b>Thoughtful</b><span>Details that make people feel seen.</span></div>
+        <div><b>Local</b><span>Supporting Nepali artisans &amp; makers.</span></div>
+      </div>
+      <a href="#contact" class="btn btn-dark">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTAGRAM ================= -->
+<section class="insta">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">@dore.nepal</span><h2>Follow Our Golden Moments</h2><div class="rule"></div></div>
+  </div>
+  <div class="insta-grid" id="instaGrid"></div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="newsletter">
+  <div class="container reveal">
+    <span class="eyebrow">The Golden Circle</span>
+    <h2>Join &amp; Get 10% Off</h2>
+    <p>Be first to hear about new collections, festival gift guides and exclusive offers. No spam, only sparkle.</p>
+    <form class="nl-form" id="nlForm" novalidate>
+      <input type="email" id="nlEmail" placeholder="Your email address" aria-label="Email">
+      <button class="btn btn-dark" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Contact Us</span>
+      <h2>We'd Love to Help</h2>
+      <p>Planning a wedding favour, corporate gifting or something truly custom? Tell us what you have in mind.</p>
+      <div class="c-item"><div class="ic">📍</div><div><h4>Studio</h4><p>Jhamsikhel, Lalitpur, Nepal</p></div></div>
+      <div class="c-item"><div class="ic">📞</div><div><h4>Call / WhatsApp</h4><p>+977 98XXXXXXXX</p></div></div>
+      <div class="c-item"><div class="ic">✉️</div><div><h4>Email</h4><p>hello@doregifts.com.np</p></div></div>
+      <div class="c-item"><div class="ic">🕘</div><div><h4>Hours</h4><p>Sun – Fri · 9:00 AM – 7:00 PM</p></div></div>
+    </div>
+    <form class="form-card reveal" id="contactForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="cName">Full Name</label><input id="cName" type="text" placeholder="Your name"><div class="err">Please enter your name.</div></div>
+        <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" placeholder="98XXXXXXXX"><div class="err">Enter a valid 10-digit number.</div></div>
+      </div>
+      <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@example.com"><div class="err">Please enter a valid email.</div></div>
+      <div class="field"><label for="cTopic">Enquiry Type</label>
+        <select id="cTopic"><option>Custom order</option><option>Bulk / corporate gifting</option><option>Wedding favours</option><option>Order support</option><option>Other</option></select>
+      </div>
+      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" placeholder="Tell us about the gift you have in mind…"></textarea><div class="err">Please write a short message.</div></div>
+      <button class="btn btn-dark btn-block" type="submit">Send Message</button>
+      <p class="demo-note">Demo note: this form is front-end only. A real deployment needs a backend (or a service such as Formspree / EmailJS) to deliver messages.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container foot-grid">
+    <div>
+      <a href="#home" class="logo">DORÉ</a>
+      <p>Personalized gifts, elegant hampers and meaningful keepsakes. Crafted in Kathmandu, delivered across Nepal.</p>
+      <div class="socials"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="TikTok">TT</a><a href="#" aria-label="WhatsApp">WA</a></div>
+    </div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="#shop" data-filter-jump="frames">Photo Frames</a></li>
+      <li><a href="#shop" data-filter-jump="mugs">Custom Mugs</a></li>
+      <li><a href="#shop" data-filter-jump="keychains">Keychains</a></li>
+      <li><a href="#shop" data-filter-jump="hampers">Gift Hampers</a></li>
+      <li><a href="#shop" data-filter-jump="couple">Couple Gifts</a></li>
+    </ul></div>
+    <div><h4>Help</h4><ul>
+      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="#" data-info="Delivery">Delivery Info</a></li>
+      <li><a href="#" data-info="Returns">Returns Policy</a></li>
+      <li><a href="#" data-info="FAQs">FAQs</a></li>
+      <li><a href="#story">About DORÉ</a></li>
+    </ul></div>
+    <div><h4>We Accept</h4>
+      <div class="pay-list"><span>Cash on Delivery</span><span>eSewa</span><span>Khalti</span><span>Fonepay</span><span>IME Pay</span></div>
+      <p style="margin-top:18px">Delivery across all 77 districts of Nepal.</p>
+    </div>
+  </div>
+  <div class="container foot-bottom"><span>© <span id="yr"></span> DORÉ Gifts Pvt. Ltd. All rights reserved.</span><span>Make Every Moment Golden ✦</span></div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="x" id="cartClose" style="position:static">×</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ================= PRODUCT MODAL ================= -->
+<div class="modal" id="pModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box"><button class="x" data-close>×</button><div id="pModalBody"></div></div>
+</div>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div class="modal" id="coModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box sm"><button class="x" data-close>×</button><div id="coBody"></div></div>
+</div>
+
+<!-- ================= INFO MODAL ================= -->
+<div class="modal" id="infoModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box sm"><button class="x" data-close>×</button><div class="co-body" id="infoBody"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- jQuery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+/* ==========================================================
+   DORÉ – FRONT-END DEMO SCRIPT
+   NOTE: Cart persists in localStorage. Checkout, payments,
+   email delivery and order storage need a real backend.
+   ========================================================== */
+
+/* ---------- 1. IMAGE LIBRARY ----------
+   All photos are in one place so you can swap any URL easily.
+   If an image fails to load, an elegant branded placeholder is shown
+   instead (see imgFallback) so there are never broken-image icons.
+   For best results, replace these with your own product photographs. */
+var U = function(id,w){ return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+(w||800)+'&q=80'; };
+var IMG = {
+  hero1:   U('1549465220-1a8b9238cd48',1000),
+  hero2:   U('1513201099705-a9746e1e201f',700),
+  pz1:     U('1514228742587-6b1558fcca3d',700),
+  pz2:     U('1513885535751-8b9238bd345a',700),
+  hamperFeat: U('1607344645866-009c320b63e0',1000),
+  story:   U('1607344645866-009c320b63e0',900),
+  frame:   U('1513885535751-8b9238bd345a'),
+  mug:     U('1514228742587-6b1558fcca3d'),
+  mug2:    U('1544787219-7f47ccb76574'),
+  gift1:   U('1549465220-1a8b9238cd48'),
+  gift2:   U('1513201099705-a9746e1e201f'),
+  gift3:   U('1607344645866-009c320b63e0'),
+  gift4:   U('1512909006721-3d6018887383'),
+  gift5:   U('1481391319762-47dff72954d9')
+};
+
+/* Branded fallback placeholder (inline SVG) */
+function imgFallback(el){
+  if(el.dataset.fb) return; el.dataset.fb = 1;
+  var label = (el.alt||'DORÉ').replace(/[<>&"]/g,'');
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#F4E6E0'/><stop offset='1' stop-color='#E9DFCE'/></linearGradient></defs><rect width='800' height='800' fill='url(#g)'/><circle cx='400' cy='360' r='120' fill='none' stroke='#C9A66B' stroke-width='2'/><text x='400' y='385' font-family='Georgia,serif' font-size='84' text-anchor='middle' fill='#A8864D' letter-spacing='8'>DORÉ</text><text x='400' y='560' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='#5A463B'>"+label+"</text></svg>";
+  el.src = 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+
+/* ---------- 2. PRODUCT DATA (NPR) ---------- */
+var CATS = [
+  {id:'frames',   name:'Photo Frames',    img:IMG.frame},
+  {id:'mugs',     name:'Custom Mugs',     img:IMG.mug},
+  {id:'keychains',name:'Name Keychains',  img:IMG.gift4},
+  {id:'albums',   name:'Memory Albums',   img:IMG.gift5},
+  {id:'hampers',  name:'Gift Hampers',    img:IMG.gift3},
+  {id:'couple',   name:'Couple Gifts',    img:IMG.gift2},
+  {id:'birthday', name:'Birthday Gifts',  img:IMG.gift1},
+  {id:'anniversary',name:'Anniversary Gifts',img:IMG.gift2},
+  {id:'boxes',    name:'Custom Gift Boxes',img:IMG.gift1},
+  {id:'all',      name:'View All',        img:IMG.gift3}
+];
+var OCCS = [
+  {id:'birthday',name:'Birthdays',txt:'Make their day unforgettable',img:IMG.gift1},
+  {id:'anniversary',name:'Anniversaries',txt:'Celebrate your love story',img:IMG.gift2},
+  {id:'couple',name:'Weddings & Couples',txt:'Favours and forever keepsakes',img:IMG.gift3},
+  {id:'hampers',name:'Festivals',txt:'Dashain, Tihar & more',img:IMG.gift4}
+];
+
+/* type: text = name/engraving, photo = upload photo, both, none */
+var PRODUCTS = [
+ {id:'p1', name:'Golden Frame – Personalized Photo Frame', short:'Photo Frame', cat:'frames', occ:['anniversary','birthday','couple'], price:1890, old:2290, img:IMG.frame, badge:'Best Seller', rating:4.9, rev:214, best:true, custom:'both',
+  desc:'A solid wood frame with champagne-gold edging, finished with your photo and a short engraved line beneath. A timeless way to preserve a favourite memory.',
+  details:['Size: 8×10 in (fits a 6×8 in photo)','Material: sheesham wood with gold leaf edge','Engraving: up to 40 characters','Production: 2–3 working days']},
+ {id:'p2', name:'Signature Photo Mug', short:'Custom Mug', cat:'mugs', occ:['birthday','couple'], price:790, old:0, img:IMG.mug, badge:'Best Seller', rating:4.8, rev:389, best:true, custom:'both',
+  desc:'Premium 11oz ceramic mug with your photo and message printed in vibrant, long-lasting colour. Dishwasher and microwave safe.',
+  details:['Capacity: 330 ml (11 oz)','High-gloss white ceramic','Wrap-around print, colour-fast','Production: 1–2 working days']},
+ {id:'p3', name:'Initial & Name Keychain – Brass', short:'Name Keychain', cat:'keychains', occ:['birthday','couple','anniversary'], price:690, old:890, img:IMG.gift4, badge:'Sale', rating:4.7, rev:156, best:true, custom:'text',
+  desc:'Hand-stamped brass keychain with a name, initial or date of your choice. Small, personal and made to last.',
+  details:['Material: solid brass, anti-tarnish coat','Text: up to 12 characters','Includes gift pouch','Production: 2 working days']},
+ {id:'p4', name:'Memory Lane – Linen Photo Album', short:'Memory Album', cat:'albums', occ:['anniversary','birthday','couple'], price:2450, old:0, img:IMG.gift5, badge:'New', rating:4.9, rev:98, best:true, custom:'text',
+  desc:'A linen-bound album with 40 acid-free pages and cover embossing. Perfect for weddings, travels and baby milestones.',
+  details:['Holds 160 photos (4×6 in)','Cover: embossed gold foil title','Acid-free archival pages','Production: 3–4 working days']},
+ {id:'p5', name:'Couple Story Frame – Engraved Wood', short:'Couple Gift', cat:'couple', occ:['anniversary','couple'], price:2790, old:3290, img:IMG.gift2, badge:'Sale', rating:4.9, rev:176, best:true, custom:'both',
+  desc:'A romantic wooden frame engraved with your names and the date you met, with space for two photographs.',
+  details:['Size: 10×12 in','Engraved names + date','Fits 2 photos','Production: 3 working days']},
+ {id:'p6', name:'Birthday Joy – Custom Gift Box', short:'Birthday Box', cat:'birthday', occ:['birthday'], price:3290, old:0, img:IMG.gift1, badge:'', rating:4.8, rev:121, best:false, custom:'text',
+  desc:'A celebration box with a personalized mug, handmade candle, chocolates and a handwritten-style card.',
+  details:['Contains 4 curated items','Personalized message card','Ribbon-wrapped ivory box','Production: 2 working days']},
+ {id:'p7', name:'Forever Yours – Anniversary Set', short:'Anniversary Gift', cat:'anniversary', occ:['anniversary'], price:4190, old:4790, img:IMG.gift3, badge:'Sale', rating:4.9, rev:87, best:false, custom:'both',
+  desc:'A luxurious anniversary set with an engraved frame, scented candle and two matching mugs. Made to celebrate your years together.',
+  details:['Frame + candle + 2 mugs','Names & year engraved','Premium gift packaging','Production: 3 working days']},
+ {id:'p8', name:'The Keepsake Box – Custom Gift Box', short:'Gift Box', cat:'boxes', occ:['birthday','anniversary','couple'], price:2190, old:0, img:IMG.gift1, badge:'New', rating:4.6, rev:64, best:false, custom:'text',
+  desc:'A rigid keepsake box with a hinged lid, gold-foil name on the cover and tissue-lined interior for memories.',
+  details:['Size: 20×15×8 cm','Gold foil personalization','Magnetic lid closure','Production: 3 working days']},
+ {id:'p9', name:'Golden Hour Celebration Hamper', short:'Gift Hamper', cat:'hampers', occ:['birthday','anniversary','couple'], price:6490, old:7490, img:IMG.gift3, badge:'Signature', rating:5.0, rev:142, best:true, custom:'text',
+  desc:'Our signature hamper in a wooden crate: scented candle, dark chocolates, Ilam tea, personalized mug and a message card.',
+  details:['6 curated products','Reusable wooden crate','Free personalized card','Production: 2 working days']},
+ {id:'p10',name:'Dashain Blessings Hamper', short:'Festival Hamper', cat:'hampers', occ:['hampers'], price:4890, old:0, img:IMG.gift4, badge:'Seasonal', rating:4.8, rev:73, best:false, custom:'text',
+  desc:'A festive hamper of dry fruits, sweets, tika-inspired décor and a traditional diyo. Ideal for family and corporate gifting.',
+  details:['5 festive items','Sweets & dry fruits','Elegant ivory box','Production: 2 working days']},
+ {id:'p11',name:'Sweet Surprise Mini Hamper', short:'Mini Hamper', cat:'hampers', occ:['birthday'], price:2990, old:0, img:IMG.gift2, badge:'', rating:4.7, rev:109, best:false, custom:'text',
+  desc:'A compact hamper with gourmet chocolates, tea sachets and a mini candle. A small gesture that feels big.',
+  details:['4 items','Ribbon-tied box','Personalized tag','Production: 1–2 working days']},
+ {id:'p12',name:'Together Mug Set – Couple Mugs', short:'Couple Mugs', cat:'couple', occ:['couple','anniversary'], price:1590, old:1890, img:IMG.mug2, badge:'Sale', rating:4.8, rev:203, best:false, custom:'both',
+  desc:'A matching pair of mugs with your names and a shared photo or quote. A daily reminder of each other.',
+  details:['Set of 2 ceramic mugs','Names or photo print','Gift box included','Production: 2 working days']},
+ {id:'p13',name:'Little Moments – Mini Photo Album', short:'Mini Album', cat:'albums', occ:['birthday','anniversary'], price:1390, old:0, img:IMG.gift5, badge:'', rating:4.6, rev:58, best:false, custom:'text',
+  desc:'A pocket-sized album with 24 photo slots and a personalized cover, sweet and easy to carry.',
+  details:['Holds 48 photos (3×5 in)','Printed cover title','Cloth-bound','Production: 2 working days']},
+ {id:'p14',name:'Starry Night Birthday Frame', short:'Birthday Frame', cat:'birthday', occ:['birthday'], price:1690, old:0, img:IMG.frame, badge:'New', rating:4.7, rev:45, best:false, custom:'both',
+  desc:'A frame with a star-map or birthday-date print behind your photo. Ideal for milestone birthdays.',
+  details:['Size: 8×10 in','Custom date print','Matte finish wood','Production: 3 working days']}
+];
+var REVIEWS = [
+ {n:'Anisha Shrestha',c:'Kathmandu',t:'The anniversary frame was exquisite. The engraving was perfect and it arrived beautifully wrapped. My husband was speechless!'},
+ {n:'Rohan Maharjan',c:'Lalitpur',t:'Ordered the Golden Hour hamper for my mother’s birthday. The quality and packaging felt truly premium. Will order again.'},
+ {n:'Prerana Thapa',c:'Pokhara',t:'Delivery to Pokhara was quick and the personalized mug looked even better than the preview. Great service on WhatsApp too.'},
+ {n:'Sujan Karki',c:'Bhaktapur',t:'We ordered 40 favour boxes for our wedding. Every one was perfect and the team handled the details so patiently.'},
+ {n:'Mina Gurung',c:'Butwal',t:'Such a thoughtful brand. The memory album became the most treasured gift for my sister’s graduation.'}
+];
+var CURRENCY = 'NPR ';
+var FREE_SHIP = 3000, SHIP_FEE = 150, WRAP_FEE = 250;
+var PROMOS = {GOLDEN10:0.10, DORE15:0.15};
+
+/* ---------- 3. HELPERS ---------- */
+var fmt = function(n){ return CURRENCY + Number(n).toLocaleString('en-IN'); };
+var findP = function(id){ return PRODUCTS.filter(function(p){return p.id===id;})[0]; };
+var stars = function(r){ var f=Math.round(r); return '★★★★★'.slice(0,f)+'☆☆☆☆☆'.slice(0,5-f); };
+var state = {filter:'all', q:'', sort:'featured', promo:null, cart: []};
+try{ state.cart = JSON.parse(localStorage.getItem('dore_cart')||'[]'); }catch(e){ state.cart=[]; }
+function saveCart(){ try{ localStorage.setItem('dore_cart', JSON.stringify(state.cart)); }catch(e){} }
+
+function toast(msg){
+  var $t=$('#toast').html(msg).addClass('on');
+  clearTimeout(toast.t); toast.t=setTimeout(function(){$t.removeClass('on');},2600);
+}
+function lockScroll(on){ $('body').css('overflow', on?'hidden':''); }
+
+/* ---------- 4. RENDER: CARDS ---------- */
+function cardHTML(p,i){
+  var badge = p.badge ? '<span class="p-badge'+(p.badge==='Sale'?' sale':'')+'">'+p.badge+'</span>' : '';
+  return '<article class="p-card" style="animation-delay:'+(i*60)+'ms">'+
+   '<div class="p-img" data-open="'+p.id+'">'+badge+'<img src="'+p.img+'" alt="'+p.short+'" loading="lazy" onerror="imgFallback(this)"><div class="p-quick">Quick View</div></div>'+
+   '<div class="p-body"><span class="p-cat">'+catName(p.cat)+'</span><h3 data-open="'+p.id+'">'+p.name+'</h3>'+
+   '<div class="stars">'+stars(p.rating)+'<small>'+p.rating+' ('+p.rev+')</small></div>'+
+   '<div class="p-foot"><div class="price">'+fmt(p.price)+(p.old?'<s>'+fmt(p.old)+'</s>':'')+'</div>'+
+   '<button class="add-btn" data-quick="'+p.id+'" aria-label="Add '+p.short+' to cart">+</button></div></div></article>';
+}
+function catName(id){ var c=CATS.filter(function(c){return c.id===id;})[0]; return c?c.name:id; }
+
+function renderShop(){
+  var list = PRODUCTS.filter(function(p){
+    var okCat = state.filter==='all' || p.cat===state.filter || p.occ.indexOf(state.filter)>-1;
+    var q = state.q.toLowerCase();
+    var okQ = !q || (p.name+' '+p.desc+' '+catName(p.cat)).toLowerCase().indexOf(q)>-1;
+    return okCat && okQ;
+  });
+  if(state.sort==='low') list.sort(function(a,b){return a.price-b.price;});
+  if(state.sort==='high') list.sort(function(a,b){return b.price-a.price;});
+  if(state.sort==='rating') list.sort(function(a,b){return b.rating-a.rating;});
+  $('#shopGrid').html(list.length ? list.map(cardHTML).join('') :
+    '<div class="empty"><h3>No gifts found</h3><p>Try a different search or category.</p></div>');
+  $('#filters .chip').removeClass('active').filter('[data-f="'+state.filter+'"]').addClass('active');
+}
+function renderStatic(){
+  var fl = [{id:'all',name:'All'}].concat(CATS.filter(function(c){return c.id!=='all';}));
+  $('#filters').html(fl.map(function(c){return '<button class="chip" data-f="'+c.id+'">'+c.name+'</button>';}).join(''));
+  $('#catGrid').html(CATS.map(function(c){
+    var n = c.id==='all'?PRODUCTS.length:PRODUCTS.filter(function(p){return p.cat===c.id;}).length;
+    return '<div class="cat-card" data-filter-jump="'+c.id+'"><div class="ph"><img src="'+c.img+'" alt="'+c.name+'" loading="lazy" onerror="imgFallback(this)"></div><h3>'+c.name+'</h3><span>'+n+' items</span></div>';
+  }).join(''));
+  $('#occGrid').html(OCCS.map(function(o){
+    return '<div class="occ-card" data-filter-jump="'+o.id+'"><img src="'+o.img+'" alt="'+o.name+' gifts" loading="lazy" onerror="imgFallback(this)"><div class="info"><h3>'+o.name+'</h3><p>'+o.txt+'</p><span class="go">Shop now</span></div></div>';
+  }).join(''));
+  $('#bestGrid').html(PRODUCTS.filter(function(p){return p.best;}).slice(0,4).map(cardHTML).join(''));
+  $('#hamperGrid').html(PRODUCTS.filter(function(p){return p.cat==='hampers';}).map(cardHTML).join(''));
+  $('img[data-key]').each(function(){ var k=$(this).data('key'); $(this).attr({src:IMG[k],loading:'lazy'}).on('error',function(){imgFallback(this);}); });
+  var mq=['Personalized Gifts','Gift Hampers','Memory Albums','Custom Mugs','Couple Keepsakes','Birthday Surprises','Anniversary Gifts'];
+  var m = mq.map(function(t){return t+' <span>✦</span>';}).join('');
+  $('#marq').html(m+m+m+m);
+  var insta=[IMG.gift1,IMG.mug,IMG.gift3,IMG.frame,IMG.gift5,IMG.gift2];
+  $('#instaGrid').html(insta.map(function(s,i){return '<div class="insta-item"><img src="'+s+'" alt="DORÉ Instagram post '+(i+1)+'" loading="lazy" onerror="imgFallback(this)"></div>';}).join(''));
+  $('#revTrack').html(REVIEWS.map(function(r){
+    return '<div class="rev-slide"><div class="rev-card"><div class="stars">★★★★★</div><p>“'+r.t+'”</p><div class="rev-by"><div class="av">'+r.n.charAt(0)+'</div><div><b>'+r.n+'</b><small>'+r.c+' · Verified buyer</small></div></div></div></div>';
+  }).join(''));
+  $('#yr').text(new Date().getFullYear());
+}
+
+/* ---------- 5. CART LOGIC ---------- */
+function lineKey(item){ return item.id+'|'+(item.opts?JSON.stringify(item.opts):''); }
+function addToCart(id, qty, opts){
+  var p=findP(id); if(!p) return;
+  var item={id:id, qty:qty||1, opts:opts||null};
+  item.key=lineKey(item);
+  var ex=state.cart.filter(function(c){return c.key===item.key;})[0];
+  if(ex) ex.qty+=item.qty; else state.cart.push(item);
+  saveCart(); renderCart();
+  $('#cartCount').addClass('pop'); setTimeout(function(){$('#cartCount').removeClass('pop');},300);
+  toast('<b>'+p.short+'</b> added to your cart');
+}
+function unitPrice(item){ var p=findP(item.id); return p.price + (item.opts&&item.opts.wrap?WRAP_FEE:0); }
+function totals(){
+  var sub=state.cart.reduce(function(s,i){return s+unitPrice(i)*i.qty;},0);
+  var disc=state.promo?Math.round(sub*PROMOS[state.promo]):0;
+  var after=sub-disc;
+  var ship=(sub===0||after>=FREE_SHIP)?0:SHIP_FEE;
+  return {sub:sub,disc:disc,ship:ship,total:after+ship};
+}
+function renderCart(){
+  var count=state.cart.reduce(function(s,i){return s+i.qty;},0);
+  $('#cartCount').text(count);
+  if(!state.cart.length){
+    $('#cartBody').html('<div class="empty-cart"><div class="big">🎁</div><h3>Your cart is empty</h3><p>Find something golden to gift.</p><br><a href="#shop" class="btn btn-dark" data-close-drawer>Start Shopping</a></div>');
+    $('#cartFoot').empty(); return;
+  }
+  var t=totals(), pct=Math.min(100,Math.round((t.sub-t.disc)/FREE_SHIP*100));
+  var ship = (t.sub-t.disc)>=FREE_SHIP ? '🎉 You’ve unlocked <b>free delivery</b>!' : 'Add
