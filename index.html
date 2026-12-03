@@ -1,3821 +1,1875 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DORÉ – Personalized gifting, elegant hampers and meaningful keepsakes. Make Every Moment Golden.">
 <title>DORÉ | Make Every Moment Golden</title>
+<meta name="description" content="Thoughtful gifts, personalized keepsakes and beautiful surprises. Shop DORÉ Nepal.">
 
-<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
 <style>
-
-/* =========================================
-   01. ROOT VARIABLES & RESET
-========================================= */
-
 :root {
-    --ivory: #FAF7F1;
-    --cream: #F4EEE4;
-    --beige: #E9DED0;
-    --gold: #C5A46D;
-    --gold-dark: #A7834B;
-    --blush: #E8CFC9;
-    --espresso: #382920;
-    --brown: #675044;
-    --muted: #958477;
-    --white: #FFFFFF;
-    --border: #E8DED2;
-    --shadow: 0 12px 40px rgba(56,41,32,.08);
-    --heading: 'Playfair Display', serif;
-    --body: 'DM Sans', sans-serif;
-    --transition: .35s ease;
+  --cream: #faf8f4;
+  --white: #ffffff;
+  --gold: #b18a55;
+  --gold-dark: #947044;
+  --brown: #49392f;
+  --muted: #887d72;
+  --pink: #eee2dc;
+  --border: #eae4dc;
+  --green: #496c54;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--body);
-    background: var(--ivory);
-    color: var(--espresso);
-    overflow-x: hidden;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
 }
 
-body.no-scroll {
-    overflow: hidden;
-}
-
-button,
-input,
-textarea,
-select {
-    font-family: inherit;
+button, input, select {
+  font: inherit;
 }
 
 button {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
-}
-
-img {
-    display: block;
-    width: 100%;
-}
-
-.container {
-    width: min(1240px, 91%);
-    margin: auto;
-}
-
-.section {
-    padding: 100px 0;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 48px;
-}
-
-.section-heading .eyebrow {
-    color: var(--gold-dark);
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 13px;
-}
-
-.section-heading h2 {
-    font-family: var(--heading);
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 500;
-}
-
-.section-heading p {
-    color: var(--muted);
-    margin-top: 13px;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.gold-text {
-    color: var(--gold-dark);
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 15px 27px;
-    border: 1px solid var(--espresso);
-    background: var(--espresso);
-    color: var(--white);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: var(--transition);
-}
-
-.btn:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--espresso);
-    transform: translateY(-3px);
-}
-
-.btn-outline {
-    background: transparent;
-    color: var(--espresso);
-}
-
-.btn-outline:hover {
-    background: var(--espresso);
-    color: var(--white);
+  text-decoration: none;
+  color: inherit;
 }
 
 .announcement {
-    background: var(--espresso);
-    color: var(--ivory);
-    text-align: center;
-    padding: 10px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.announcement span {
-    color: var(--gold);
-}
-
-/* =========================================
-   02. NAVIGATION
-========================================= */
-
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(250,247,241,.97);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+  background: var(--brown);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
 }
 
 .navbar {
-    min-height: 83px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  height: 82px;
+  background: rgba(250,248,244,.96);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
 }
 
 .logo {
-    font-family: var(--heading);
-    font-size: 36px;
-    letter-spacing: 7px;
-    font-weight: 600;
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  letter-spacing: 5px;
+  font-weight: 600;
+  color: var(--brown);
 }
 
 .logo span {
-    color: var(--gold-dark);
+  color: var(--gold);
 }
 
 .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 34px;
-    list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
 }
 
 .nav-links a {
-    font-size: 11px;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-    transition: var(--transition);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  transition: .2s;
 }
 
 .nav-links a:hover {
-    color: var(--gold-dark);
+  color: var(--gold);
 }
 
 .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
-.nav-icon {
-    border: none;
-    background: none;
-    font-size: 17px;
-    color: var(--espresso);
-    position: relative;
+.cart-button {
+  border: 1px solid var(--border);
+  background: white;
+  padding: 11px 17px;
+  border-radius: 30px;
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cart-count {
-    position: absolute;
-    top: -10px;
-    right: -11px;
-    background: var(--gold);
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    font-size: 9px;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
+  background: var(--gold);
+  color: white;
+  padding: 3px 7px;
+  border-radius: 50%;
+  margin-left: 5px;
 }
 
-.mobile-toggle {
-    display: none;
-    font-size: 20px;
-    border: none;
-    background: none;
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--brown);
 }
-
-/* =========================================
-   03. SEARCH OVERLAY
-========================================= */
-
-.search-panel {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: var(--ivory);
-    padding: 25px 5%;
-    box-shadow: var(--shadow);
-}
-
-.search-inner {
-    max-width: 700px;
-    margin: auto;
-    display: flex;
-    border-bottom: 1px solid var(--gold);
-}
-
-.search-inner input {
-    flex: 1;
-    padding: 15px;
-    border: none;
-    background: transparent;
-    outline: none;
-    font-size: 16px;
-}
-
-.search-inner button {
-    border: none;
-    background: none;
-    font-size: 19px;
-}
-
-/* =========================================
-   04. HERO SECTION
-========================================= */
 
 .hero {
-    min-height: 650px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--cream);
-    overflow: hidden;
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f0e9e0;
 }
 
 .hero-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 10% 80px max(8%, calc((100vw - 1240px)/2));
-    animation: fadeUp 1s ease;
+  padding: 90px 12% 80px 14%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-.hero-label {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--gold-dark);
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 25px;
+.eyebrow {
+  color: var(--gold-dark);
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 22px;
 }
 
 .hero h1 {
-    font-family: var(--heading);
-    font-size: clamp(46px, 5.5vw, 75px);
-    font-weight: 400;
-    line-height: 1.12;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 5vw, 68px);
+  line-height: 1.13;
+  font-weight: 500;
+  margin-bottom: 22px;
 }
 
 .hero h1 em {
-    color: var(--gold-dark);
-    font-weight: 400;
+  color: var(--gold);
+  font-weight: 400;
 }
 
-.hero-description {
-    max-width: 440px;
-    color: var(--brown);
-    font-size: 14px;
-    line-height: 2;
-    margin: 25px 0 35px;
+.hero p {
+  color: #786c61;
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 420px;
+  margin-bottom: 30px;
 }
 
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+.primary-btn {
+  display: inline-block;
+  background: var(--brown);
+  color: white;
+  padding: 16px 28px;
+  border: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
 }
 
 .hero-image {
-    min-height: 650px;
-    position: relative;
-    overflow: hidden;
+  min-height: 590px;
+  background:
+    linear-gradient(rgba(30,20,10,.05),rgba(30,20,10,.05)),
+    url('https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1400') center/cover;
 }
-
-.hero-image img {
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1s ease;
-}
-
-.hero-image:hover img {
-    transform: scale(1.04);
-}
-
-.hero-note {
-    position: absolute;
-    bottom: 40px;
-    left: 40px;
-    padding: 18px 25px;
-    background: rgba(250,247,241,.93);
-    font-family: var(--heading);
-    font-size: 17px;
-    font-style: italic;
-}
-
-/* =========================================
-   05. TRUST STRIP
-========================================= */
 
 .trust-strip {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    background: var(--white);
-    padding: 27px 5%;
-    border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: white;
+  padding: 24px 8%;
+  border-bottom: 1px solid var(--border);
 }
 
 .trust-item {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 13px;
-    border-right: 1px solid var(--border);
-}
-
-.trust-item:last-child {
-    border: none;
-}
-
-.trust-item i {
-    font-size: 22px;
-    color: var(--gold-dark);
+  text-align: center;
+  padding: 5px;
 }
 
 .trust-item strong {
-    display: block;
-    font-size: 11px;
-    letter-spacing: .5px;
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  margin-bottom: 5px;
 }
 
-.trust-item small {
-    font-size: 10px;
-    color: var(--muted);
+.trust-item span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
 }
 
-/* =========================================
-   06. CATEGORY SECTION
-========================================= */
+.section {
+  padding: 85px 7%;
+}
 
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 22px;
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 500;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 17px;
 }
 
 .category-card {
-    position: relative;
-    overflow: hidden;
-    height: 330px;
-    cursor: pointer;
-    background: var(--beige);
+  border: 0;
+  background: transparent;
+  text-align: center;
+  color: var(--brown);
 }
 
 .category-card img {
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s ease;
+  width: 100%;
+  aspect-ratio: 1/1.1;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 15px;
+  transition: .35s;
 }
 
 .category-card:hover img {
-    transform: scale(1.09);
+  transform: translateY(-5px);
 }
 
-.category-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 35%,rgba(25,18,14,.65));
-    display: flex;
-    align-items: flex-end;
-    padding: 25px;
-    color: white;
+.category-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 500;
 }
 
-.category-overlay h3 {
-    font-family: var(--heading);
-    font-size: 24px;
-    font-weight: 400;
+.category-card span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
 }
 
-.category-overlay span {
-    display: block;
-    font-size: 10px;
-    margin-top: 8px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+.shop-section {
+  background: #f2eee8;
 }
 
-/* =========================================
-   07. OCCASIONS
-========================================= */
-
-.occasion-section {
-    background: var(--cream);
+.shop-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
 }
 
-.occasion-grid {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    gap: 25px;
-}
-
-.occasion-card {
-    text-align: center;
-    cursor: pointer;
-}
-
-.occasion-image {
-    width: 145px;
-    height: 145px;
-    margin: auto;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 5px solid var(--white);
-    box-shadow: var(--shadow);
-}
-
-.occasion-image img {
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
-}
-
-.occasion-card:hover img {
-    transform: scale(1.1);
-}
-
-.occasion-card h3 {
-    font-family: var(--heading);
-    font-size: 19px;
-    margin-top: 17px;
-    font-weight: 500;
-}
-
-/* =========================================
-   08. PRODUCT FILTERS
-========================================= */
-
-.filter-bar {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 35px;
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .filter-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    padding: 11px 20px;
-    color: var(--brown);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: var(--transition);
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--brown);
+  padding: 10px 16px;
+  font-size: 11px;
+  border-radius: 30px;
+  transition: .2s;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
-    background: var(--espresso);
-    border-color: var(--espresso);
-    color: white;
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--brown);
+  color: white;
+  border-color: var(--brown);
 }
 
-/* =========================================
-   09. PRODUCT GRID
-========================================= */
+.search-box {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: white;
+  width: 220px;
+  outline: none;
+  font-size: 12px;
+}
 
 .product-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 28px 20px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 25px 18px;
 }
 
 .product-card {
-    position: relative;
-    background: transparent;
-    animation: fadeUp .5s ease;
+  background: white;
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(70,50,30,.08);
 }
 
 .product-image {
-    position: relative;
-    height: 300px;
-    overflow: hidden;
-    background: var(--cream);
-}
-
-.product-image img {
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s ease;
-}
-
-.product-card:hover .product-image img {
-    transform: scale(1.07);
-}
-
-.product-badge {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    padding: 7px 11px;
-    background: var(--blush);
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    z-index: 2;
-}
-
-.product-wishlist {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    border: none;
-    background: white;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    color: var(--espresso);
-    z-index: 3;
-    transition: var(--transition);
-}
-
-.product-wishlist:hover,
-.product-wishlist.liked {
-    background: var(--blush);
-    color: #9B4141;
+  width: 100%;
+  aspect-ratio: 1/1.08;
+  object-fit: cover;
+  display: block;
+  background: #eee8df;
 }
 
 .product-info {
-    padding: 17px 3px;
+  padding: 17px;
 }
 
 .product-category {
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--gold-dark);
+  color: var(--gold-dark);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .product-info h3 {
-    font-family: var(--heading);
-    font-size: 19px;
-    font-weight: 500;
-    margin: 8px 0;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 18px;
+  margin: 8px 0;
 }
 
-.product-info p {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
-    min-height: 37px;
+.product-description {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  min-height: 36px;
 }
 
 .product-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  gap: 8px;
 }
 
 .product-price {
-    font-weight: 700;
-    font-size: 14px;
+  font-weight: 700;
+  font-size: 15px;
 }
 
 .add-btn {
-    border: 1px solid var(--espresso);
-    background: transparent;
-    padding: 10px 13px;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: .7px;
-    transition: var(--transition);
+  background: var(--brown);
+  border: 0;
+  color: white;
+  padding: 10px 13px;
+  font-size: 10px;
+  transition: .2s;
 }
 
 .add-btn:hover {
-    background: var(--espresso);
-    color: white;
+  background: var(--gold-dark);
 }
 
 .no-products {
-    display: none;
-    text-align: center;
-    padding: 45px;
-    color: var(--muted);
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 50px;
+  color: var(--muted);
 }
 
-/* =========================================
-   10. PERSONALIZATION BANNER
-========================================= */
-
-.personalize-banner {
-    background: var(--blush);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 500px;
-    overflow: hidden;
+.personalize-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e9ded3;
 }
 
-.personalize-image img {
-    height: 100%;
-    object-fit: cover;
+.personalize-image {
+  min-height: 430px;
+  background: url('https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1200') center/cover;
 }
 
 .personalize-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 70px 12%;
+  padding: 65px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .personalize-content h2 {
-    font-family: var(--heading);
-    font-size: clamp(34px,4vw,52px);
-    font-weight: 400;
-    line-height: 1.2;
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 500;
+  margin-bottom: 18px;
 }
 
 .personalize-content p {
-    color: var(--brown);
-    font-size: 13px;
-    line-height: 2;
-    margin: 23px 0 30px;
-    max-width: 410px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #75665b;
+  margin-bottom: 25px;
 }
 
-/* =========================================
-   11. HAMPERS
-========================================= */
-
-.hamper-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 25px;
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
 }
 
-.hamper-card {
-    background: var(--cream);
-    overflow: hidden;
+.benefit {
+  text-align: center;
+  padding: 20px 10px;
 }
 
-.hamper-card img {
-    height: 300px;
-    object-fit: cover;
-    transition: var(--transition);
+.benefit .symbol {
+  font-size: 27px;
+  margin-bottom: 12px;
 }
 
-.hamper-card:hover img {
-    transform: scale(1.04);
+.benefit h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 7px;
 }
 
-.hamper-content {
-    padding: 25px;
+.benefit p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
 }
 
-.hamper-content h3 {
-    font-family: var(--heading);
-    font-size: 25px;
-    font-weight: 500;
+.bulk-section {
+  background: var(--brown);
+  color: white;
+  padding: 65px 7%;
+  text-align: center;
 }
 
-.hamper-content p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
-    margin: 12px 0 18px;
+.bulk-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 500;
+  margin: 12px 0;
 }
 
-/* =========================================
-   12. BRAND STORY
-========================================= */
-
-.story-section {
-    background: var(--espresso);
-    color: var(--ivory);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 540px;
+.bulk-section p {
+  color: #d7c9bb;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 580px;
+  margin: auto;
 }
 
-.story-image img {
-    height: 100%;
-    object-fit: cover;
+.bulk-tiers {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 35px 0;
+  flex-wrap: wrap;
 }
 
-.story-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 75px 12%;
+.bulk-tiers strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  color: #dfc29a;
+  font-size: 29px;
 }
 
-.story-content .eyebrow {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
+.bulk-tiers span {
+  color: #d7c9bb;
+  font-size: 11px;
 }
 
-.story-content h2 {
-    font-family: var(--heading);
-    font-size: 46px;
-    font-weight: 400;
-    line-height: 1.2;
+.light-btn {
+  background: #e5cba9;
+  color: var(--brown);
+  padding: 14px 25px;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.story-content p {
-    color: #D1C3B8;
-    font-size: 13px;
-    line-height: 2;
-    margin: 23px 0;
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
 }
 
-.story-content .btn {
-    align-self: flex-start;
-    border-color: var(--gold);
-    color: var(--gold);
+.about-image {
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
 }
 
-.story-content .btn:hover {
-    background: var(--gold);
-    color: var(--espresso);
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 20px;
 }
 
-/* =========================================
-   13. TESTIMONIALS
-========================================= */
-
-.testimonial-section {
-    background: var(--cream);
+.about-text p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+  margin-bottom: 15px;
 }
 
-.testimonial-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 25px;
+.contact-section {
+  background: #eee7de;
+  text-align: center;
+  padding: 65px 20px;
 }
 
-.testimonial {
-    background: var(--ivory);
-    padding: 35px;
-    box-shadow: var(--shadow);
+.contact-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 12px;
 }
 
-.stars {
-    color: var(--gold-dark);
-    font-size: 13px;
-    letter-spacing: 3px;
+.contact-section p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
 }
-
-.testimonial p {
-    font-family: var(--heading);
-    font-size: 18px;
-    line-height: 1.7;
-    margin: 22px 0;
-}
-
-.customer {
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.customer small {
-    display: block;
-    font-weight: 400;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-/* =========================================
-   14. INSTAGRAM GALLERY
-========================================= */
-
-.instagram-grid {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    gap: 10px;
-}
-
-.instagram-item {
-    height: 230px;
-    overflow: hidden;
-    position: relative;
-}
-
-.instagram-item img {
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s ease;
-}
-
-.instagram-item:hover img {
-    transform: scale(1.1);
-}
-
-.instagram-item i {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    color: white;
-    font-size: 25px;
-    opacity: 0;
-    transition: var(--transition);
-}
-
-.instagram-item:hover i {
-    opacity: 1;
-}
-
-/* =========================================
-   15. NEWSLETTER
-========================================= */
-
-.newsletter {
-    background: var(--beige);
-    text-align: center;
-    padding: 85px 20px;
-}
-
-.newsletter h2 {
-    font-family: var(--heading);
-    font-size: 40px;
-    font-weight: 400;
-}
-
-.newsletter p {
-    color: var(--brown);
-    font-size: 13px;
-    margin: 15px 0 28px;
-}
-
-.newsletter-form {
-    display: flex;
-    max-width: 500px;
-    margin: auto;
-    border-bottom: 1px solid var(--espresso);
-}
-
-.newsletter-form input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    padding: 15px 5px;
-}
-
-.newsletter-form button {
-    background: transparent;
-    border: none;
-    font-size: 11px;
-    letter-spacing: 1px;
-    font-weight: 700;
-}
-
-/* =========================================
-   16. FOOTER
-========================================= */
 
 .footer {
-    background: var(--espresso);
-    color: var(--ivory);
-    padding: 75px 0 25px;
+  background: #30261f;
+  color: white;
+  padding: 55px 7% 25px;
 }
 
 .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 50px;
-    padding-bottom: 55px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 45px;
+  padding-bottom: 40px;
 }
 
-.footer-logo {
-    font-family: var(--heading);
-    font-size: 37px;
-    letter-spacing: 7px;
+.footer .logo {
+  color: white;
+  display: inline-block;
+  margin-bottom: 15px;
 }
 
-.footer-about p {
-    font-size: 12px;
-    color: #C9BDB3;
-    line-height: 2;
-    margin: 20px 0;
-    max-width: 280px;
+.footer p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #c2b7ad;
+  max-width: 300px;
 }
 
-.socials {
-    display: flex;
-    gap: 17px;
+.footer h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 18px;
 }
 
-.socials a {
-    color: var(--gold);
-    font-size: 17px;
-    transition: var(--transition);
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.socials a:hover {
-    color: white;
-    transform: translateY(-3px);
+.footer-links a {
+  font-size: 12px;
+  color: #c2b7ad;
 }
 
-.footer-column h4 {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-    color: var(--gold);
+.footer-links a:hover {
+  color: white;
 }
 
-.footer-column a {
-    display: block;
-    font-size: 12px;
-    color: #C9BDB3;
-    margin-bottom: 14px;
-    transition: var(--transition);
+.copyright {
+  border-top: 1px solid #594c42;
+  padding-top: 20px;
+  color: #b8a99c;
+  text-align: center;
+  font-size: 10px;
 }
 
-.footer-column a:hover {
-    color: var(--gold);
-    padding-left: 4px;
+/* CART DRAWER */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 200;
+  display: none;
 }
 
-.footer-bottom {
-    border-top: 1px solid #5B483C;
-    padding-top: 25px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    font-size: 10px;
-    color: #C9BDB3;
-}
-
-/* =========================================
-   17. CART DRAWER
-========================================= */
-
-.cart-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.45);
-    z-index: 1998;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
-}
-
-.cart-overlay.active {
-    opacity: 1;
-    visibility: visible;
+.overlay.show {
+  display: block;
 }
 
 .cart-drawer {
-    position: fixed;
-    right: -450px;
-    top: 0;
-    width: min(430px,100%);
-    height: 100vh;
-    background: var(--ivory);
-    z-index: 1999;
-    display: flex;
-    flex-direction: column;
-    transition: .4s ease;
+  position: fixed;
+  right: -450px;
+  top: 0;
+  height: 100%;
+  width: min(420px,100%);
+  background: white;
+  z-index: 201;
+  transition: .35s;
+  display: flex;
+  flex-direction: column;
 }
 
-.cart-drawer.active {
-    right: 0;
+.cart-drawer.open {
+  right: 0;
 }
 
 .cart-header {
-    padding: 25px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.cart-header h3 {
-    font-family: var(--heading);
-    font-size: 25px;
-    font-weight: 400;
+.cart-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
 }
 
-.close-cart {
-    background: none;
-    border: none;
-    font-size: 21px;
+.close-btn {
+  border: 0;
+  background: none;
+  font-size: 25px;
 }
 
 .cart-items {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-}
-
-.empty-cart {
-    text-align: center;
-    padding: 70px 15px;
-    color: var(--muted);
-}
-
-.empty-cart i {
-    font-size: 40px;
-    color: var(--gold);
-    margin-bottom: 20px;
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .cart-item {
-    display: grid;
-    grid-template-columns: 85px 1fr;
-    gap: 15px;
-    margin-bottom: 22px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
 }
 
 .cart-item img {
-    height: 100px;
-    object-fit: cover;
+  width: 75px;
+  height: 85px;
+  object-fit: cover;
 }
 
 .cart-item h4 {
-    font-family: var(--heading);
-    font-size: 16px;
-    font-weight: 500;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 5px;
 }
 
-.cart-item-price {
-    color: var(--gold-dark);
-    font-size: 12px;
-    font-weight: 700;
-    margin: 7px 0;
+.cart-item p {
+  font-size: 12px;
+  color: var(--gold-dark);
+  font-weight: 700;
 }
 
-.quantity-control {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.qty-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
 }
 
-.quantity-control button {
-    width: 24px;
-    height: 24px;
-    background: transparent;
-    border: 1px solid var(--border);
+.qty-controls button {
+  width: 25px;
+  height: 25px;
+  background: var(--cream);
+  border: 1px solid var(--border);
 }
 
 .remove-item {
-    border: none;
-    background: none;
-    color: #A34D4D;
-    font-size: 10px;
-    margin-left: 10px;
+  color: #9c5149;
+  border: 0;
+  background: none;
+  font-size: 11px;
 }
 
 .cart-footer {
-    padding: 25px;
-    border-top: 1px solid var(--border);
+  padding: 22px;
+  border-top: 1px solid var(--border);
 }
 
 .cart-total {
-    display: flex;
-    justify-content: space-between;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 15px;
 }
 
-.cart-footer .btn {
-    width: 100%;
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  background: var(--green);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* =========================================
-   18. PRODUCT DETAIL MODAL
-========================================= */
-
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.6);
-    z-index: 3000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+.empty-cart {
+  text-align: center;
+  color: var(--muted);
+  padding: 60px 15px;
+  font-size: 13px;
 }
 
-.modal-overlay.active {
-    display: flex;
+/* PERSONALIZATION MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0,0,0,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
 }
 
-.product-modal {
-    background: var(--ivory);
-    width: min(850px,100%);
-    max-height: 90vh;
-    overflow-y: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
+.modal.show {
+  display: flex;
 }
 
-.modal-image {
-    min-height: 450px;
+.modal-box {
+  background: white;
+  width: min(450px,100%);
+  padding: 30px;
+  position: relative;
 }
 
-.modal-image img {
-    height: 100%;
-    object-fit: cover;
+.modal-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 10px;
 }
 
-.modal-content {
-    padding: 45px 35px;
+.modal-box p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
 
-.modal-close {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 5;
-    width: 35px;
-    height: 35px;
-    border: none;
-    background: white;
-    border-radius: 50%;
-    font-size: 17px;
+.modal-box label {
+  font-size: 11px;
+  font-weight: 700;
+  display: block;
+  margin: 15px 0 7px;
 }
 
-.modal-content h2 {
-    font-family: var(--heading);
-    font-size: 32px;
-    font-weight: 400;
-    margin: 15px 0;
+.modal-box input,
+.modal-box select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  outline: none;
 }
 
-.modal-content p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.9;
+.modal-add {
+  width: 100%;
+  padding: 14px;
+  background: var(--brown);
+  color: white;
+  border: 0;
+  margin-top: 20px;
 }
-
-.modal-price {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--gold-dark);
-    margin: 20px 0;
-}
-
-.custom-field {
-    margin: 18px 0;
-}
-
-.custom-field label {
-    display: block;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 9px;
-}
-
-.custom-field input,
-.custom-field textarea,
-.custom-field select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    background: white;
-    outline: none;
-    font-size: 12px;
-}
-
-.custom-field input:focus,
-.custom-field textarea:focus {
-    border-color: var(--gold);
-}
-
-.modal-content .btn {
-    width: 100%;
-}
-
-/* =========================================
-   19. CONTACT MODAL
-========================================= */
-
-.contact-modal {
-    background: var(--ivory);
-    width: min(520px,100%);
-    padding: 40px;
-    position: relative;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.contact-modal h2 {
-    font-family: var(--heading);
-    font-size: 34px;
-    font-weight: 400;
-}
-
-.contact-modal p {
-    color: var(--muted);
-    font-size: 12px;
-    margin: 10px 0 20px;
-}
-
-.contact-modal .btn {
-    width: 100%;
-}
-
-/* =========================================
-   20. TOAST NOTIFICATION
-========================================= */
 
 .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translate(-50%,100px);
-    background: var(--espresso);
-    color: white;
-    padding: 15px 25px;
-    font-size: 12px;
-    z-index: 5000;
-    opacity: 0;
-    transition: .4s ease;
-    box-shadow: var(--shadow);
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--brown);
+  color: white;
+  padding: 14px 22px;
+  font-size: 12px;
+  z-index: 500;
+  transition: .3s;
 }
 
 .toast.show {
-    transform: translate(-50%,0);
-    opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
-/* =========================================
-   21. BACK TO TOP
-========================================= */
+@media(max-width:1000px) {
+  .product-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
 
-.back-top {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    background: var(--gold);
-    border: none;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    z-index: 900;
+  .categories {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .hero-content {
+    padding: 65px 8%;
+  }
+}
+
+@media(max-width:700px) {
+  .navbar {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
     display: none;
-    color: var(--espresso);
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .cart-button {
+    padding: 9px 11px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 65px 8%;
+  }
+
+  .hero-image {
+    min-height: 340px;
+    grid-row: 1;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .trust-strip {
+    padding: 20px 4%;
+  }
+
+  .trust-item strong {
+    font-size: 13px;
+  }
+
+  .trust-item span {
+    font-size: 8px;
+  }
+
+  .section {
+    padding: 60px 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 31px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px 13px;
+  }
+
+  .category-card h3 {
+    font-size: 15px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px 10px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-info h3 {
+    font-size: 15px;
+  }
+
+  .product-description {
+    font-size: 10px;
+  }
+
+  .product-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .personalize-section {
+    grid-template-columns: 1fr;
+  }
+
+  .personalize-image {
+    min-height: 300px;
+  }
+
+  .personalize-content {
+    padding: 45px 8%;
+  }
+
+  .personalize-content h2 {
+    font-size: 35px;
+  }
+
+  .benefits {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-image {
+    height: 300px;
+  }
+
+  .about-text h2 {
+    font-size: 34px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1/-1;
+  }
+
+  .bulk-tiers {
+    gap: 25px;
+  }
 }
-
-/* =========================================
-   22. ANIMATIONS
-========================================= */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: .8s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* =========================================
-   23. RESPONSIVE DESIGN
-========================================= */
-
-@media(max-width:1050px) {
-    .nav-links {
-        gap: 17px;
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(3,1fr);
-    }
-
-    .category-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .occasion-image {
-        width: 120px;
-        height: 120px;
-    }
-}
-
-@media(max-width:768px) {
-
-    .section {
-        padding: 70px 0;
-    }
-
-    .navbar {
-        min-height: 70px;
-    }
-
-    .logo {
-        font-size: 30px;
-    }
-
-    .mobile-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--ivory);
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 20px 5%;
-        gap: 0;
-        border-bottom: 1px solid var(--border);
-        box-shadow: var(--shadow);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .nav-links li a {
-        display: block;
-        padding: 15px 0;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-actions {
-        gap: 17px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-content {
-        padding: 65px 7%;
-        order: 2;
-    }
-
-    .hero-image {
-        min-height: 420px;
-        order: 1;
-    }
-
-    .trust-strip {
-        grid-template-columns: repeat(2,1fr);
-        gap: 25px 5px;
-    }
-
-    .trust-item:nth-child(2) {
-        border: none;
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2,1fr);
-        gap: 20px 12px;
-    }
-
-    .product-image {
-        height: 230px;
-    }
-
-    .product-info h3 {
-        font-size: 16px;
-    }
-
-    .product-info p {
-        font-size: 10px;
-    }
-
-    .category-card {
-        height: 250px;
-    }
-
-    .occasion-grid {
-        grid-template-columns: repeat(3,1fr);
-        gap: 25px 10px;
-    }
-
-    .occasion-image {
-        width: 100px;
-        height: 100px;
-    }
-
-    .occasion-card h3 {
-        font-size: 15px;
-    }
-
-    .personalize-banner,
-    .story-section {
-        grid-template-columns: 1fr;
-    }
-
-    .personalize-image {
-        height: 350px;
-    }
-
-    .personalize-content,
-    .story-content {
-        padding: 55px 8%;
-    }
-
-    .story-image {
-        height: 350px;
-    }
-
-    .hamper-grid,
-    .testimonial-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hamper-card img {
-        height: 350px;
-    }
-
-    .instagram-grid {
-        grid-template-columns: repeat(3,1fr);
-    }
-
-    .instagram-item {
-        height: 150px;
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2,1fr);
-        gap: 35px;
-    }
-
-    .product-modal {
-        grid-template-columns: 1fr;
-    }
-
-    .modal-image {
-        min-height: 280px;
-        height: 280px;
-    }
-
-    .modal-content {
-        padding: 30px;
-    }
-}
-
-@media(max-width:480px) {
-
-    .announcement {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .nav-icon {
-        font-size: 16px;
-    }
-
-    .hero h1 {
-        font-size: 46px;
-    }
-
-    .hero-image {
-        min-height: 330px;
-    }
-
-    .trust-item {
-        justify-content: flex-start;
-        padding-left: 10px;
-    }
-
-    .trust-item strong {
-        font-size: 9px;
-    }
-
-    .category-grid {
-        gap: 12px;
-    }
-
-    .category-card {
-        height: 210px;
-    }
-
-    .category-overlay {
-        padding: 13px;
-    }
-
-    .category-overlay h3 {
-        font-size: 18px;
-    }
-
-    .product-image {
-        height: 190px;
-    }
-
-    .product-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .add-btn {
-        width: 100%;
-    }
-
-    .filter-bar {
-        gap: 7px;
-    }
-
-    .filter-btn {
-        padding: 9px 12px;
-        font-size: 9px;
-    }
-
-    .occasion-image {
-        width: 85px;
-        height: 85px;
-    }
-
-    .newsletter h2 {
-        font-size: 31px;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px 20px;
-    }
-
-    .footer-about {
-        grid-column: span 2;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-    }
-
-    .contact-modal {
-        padding: 28px 20px;
-    }
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- =========================================
-     ANNOUNCEMENT BAR
-========================================= -->
-
 <div class="announcement">
-    A LITTLE EXTRA LOVE IN EVERY ORDER
-    <span>✦</span>
-    FREE DELIVERY ON ORDERS ABOVE NPR 3,000
+  THOUGHTFUL GIFTS · BEAUTIFUL MEMORIES · MADE WITH LOVE
 </div>
 
-<!-- =========================================
-     NAVIGATION
-========================================= -->
+<header class="navbar">
+  <a href="#" class="logo">DOR<span>É</span></a>
 
-<header class="header">
-    <div class="container navbar">
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">HOME</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#shop">SHOP</a>
+    <a href="#personalize">PERSONALIZE</a>
+    <a href="#about">OUR STORY</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
 
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <a href="#home" class="logo">DOR<span>É</span></a>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#categories">Collections</a></li>
-            <li><a href="#bestsellers">Shop</a></li>
-            <li><a href="#personalized">Personalized</a></li>
-            <li><a href="#hampers">Gift Hampers</a></li>
-            <li><a href="#story">Our Story</a></li>
-            <li><a href="#" id="contactLink">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-
-            <button class="nav-icon" id="searchToggle" aria-label="Search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-
-            <button class="nav-icon" id="cartToggle" aria-label="Shopping cart">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span class="cart-count" id="cartCount">0</span>
-            </button>
-
-        </div>
-    </div>
-
-    <div class="search-panel" id="searchPanel">
-        <div class="search-inner">
-            <input type="text" id="searchInput" placeholder="Search for something special...">
-            <button id="closeSearch" aria-label="Close search">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-    </div>
+  <div class="nav-actions">
+    <button class="cart-button" onclick="openCart()">
+      BAG <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
 </header>
 
-<!-- =========================================
-     HERO
-========================================= -->
+<!-- HERO -->
 
 <section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <span class="hero-label">Thoughtfully made. Beautifully gifted.</span>
-
-        <h1>
-            Make every<br>
-            moment <em>golden.</em>
-        </h1>
-
-        <p class="hero-description">
-            Some moments deserve more than just a gift.
-            Discover thoughtful treasures, personalized keepsakes
-            and beautiful little ways to say you care.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#bestsellers" class="btn">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="#personalized" class="btn btn-outline">Create Your Gift</a>
-        </div>
-
-    </div>
-
-    <div class="hero-image">
-        <img
-            src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1200&q=85"
-            alt="Beautifully wrapped elegant gifts"
-        >
-
-        <div class="hero-note">
-            A gift that feels like you.
-        </div>
-    </div>
-
+  <div class="hero-content">
+    <span class="eyebrow">THE ART OF GIFTING</span>
+    <h1>Make Every<br>Moment <em>Golden.</em></h1>
+    <p>
+      Some moments deserve more than words.
+      Discover thoughtful gifts, personalized keepsakes
+      and little surprises made to make someone smile.
+    </p>
+    <a href="#shop" class="primary-btn">EXPLORE THE COLLECTION →</a>
+  </div>
+  <div class="hero-image"></div>
 </section>
 
-<!-- =========================================
-     TRUST STRIP
-========================================= -->
+<!-- TRUST -->
 
 <section class="trust-strip">
-
-    <div class="trust-item">
-        <i class="fa-solid fa-gift"></i>
-        <div>
-            <strong>Thoughtfully Curated</strong>
-            <small>Made with love</small>
-        </div>
-    </div>
-
-    <div class="trust-item">
-        <i class="fa-solid fa-heart"></i>
-        <div>
-            <strong>Made Personal</strong>
-            <small>Gifts that mean more</small>
-        </div>
-    </div>
-
-    <div class="trust-item">
-        <i class="fa-solid fa-box"></i>
-        <div>
-            <strong>Beautiful Packaging</strong>
-            <small>Every detail matters</small>
-        </div>
-    </div>
-
-    <div class="trust-item">
-        <i class="fa-solid fa-truck-fast"></i>
-        <div>
-            <strong>Nepal Delivery</strong>
-            <small>Across Nepal</small>
-        </div>
-    </div>
-
+  <div class="trust-item">
+    <strong>Thoughtfully Selected</strong>
+    <span>GIFTS WITH MEANING</span>
+  </div>
+  <div class="trust-item">
+    <strong>Made Personal</strong>
+    <span>YOUR IDEAS, YOUR WAY</span>
+  </div>
+  <div class="trust-item">
+    <strong>Easy Ordering</strong>
+    <span>ORDER THROUGH WHATSAPP</span>
+  </div>
 </section>
 
-<!-- =========================================
-     SHOP BY CATEGORY
-========================================= -->
+<!-- CATEGORIES -->
 
 <section class="section" id="categories">
+  <div class="section-heading">
+    <span class="eyebrow">FIND SOMETHING SPECIAL</span>
+    <h2>Shop by Category</h2>
+    <p>A little something for every person and every moment.</p>
+  </div>
 
-    <div class="container">
+  <div class="categories">
+    <button class="category-card" onclick="filterCategory('flowers')">
+      <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600" alt="Flower bouquets">
+      <h3>Flowers</h3>
+      <span>Beautiful bouquets</span>
+    </button>
 
-        <div class="section-heading reveal">
-            <div class="eyebrow">Find something special</div>
-            <h2>Shop by <span class="gold-text">Category</span></h2>
-            <p>A little something for every kind of love.</p>
-        </div>
+    <button class="category-card" onclick="filterCategory('chocolates')">
+      <img src="https://images.unsplash.com/photo-1548907040-4d42e3f8c8c1?w=600" alt="Chocolate gifts">
+      <h3>Chocolates</h3>
+      <span>Sweet surprises</span>
+    </button>
 
-        <div class="category-grid">
+    <button class="category-card" onclick="filterCategory('frames')">
+      <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600" alt="Photo frames">
+      <h3>Photo Frames</h3>
+      <span>Keep memories close</span>
+    </button>
 
-            <div class="category-card" data-filter="frames">
-                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=85" alt="Photo frames">
-                <div class="category-overlay">
-                    <div>
-                        <h3>Photo Frames</h3>
-                        <span>Keep memories close →</span>
-                    </div>
-                </div>
-            </div>
+    <button class="category-card" onclick="filterCategory('mugs')">
+      <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600" alt="Ceramic mugs">
+      <h3>Mugs</h3>
+      <span>Made just for you</span>
+    </button>
 
-            <div class="category-card" data-filter="mugs">
-                <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=85" alt="Coffee mugs">
-                <div class="category-overlay">
-                    <div>
-                        <h3>Customized Mugs</h3>
-                        <span>Every sip, a memory →</span>
-                    </div>
-                </div>
-            </div>
+    <button class="category-card" onclick="filterCategory('tshirts')">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-shirts">
+      <h3>T-shirts</h3>
+      <span>Wear your story</span>
+    </button>
 
-            <div class="category-card" data-filter="albums">
-                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=85" alt="Memory albums">
-                <div class="category-overlay">
-                    <div>
-                        <h3>Memory Albums</h3>
-                        <span>Stories worth keeping →</span>
-                    </div>
-                </div>
-            </div>
+    <button class="category-card" onclick="filterCategory('keychains')">
+      <img src="https://images.unsplash.com/photo-1601655781320-205e34c94eb1?w=600" alt="Keychains">
+      <h3>Keychains</h3>
+      <span>Little keepsakes</span>
+    </button>
 
-            <div class="category-card" data-filter="hampers">
-                <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=85" alt="Luxury gift boxes">
-                <div class="category-overlay">
-                    <div>
-                        <h3>Gift Hampers</h3>
-                        <span>Wrapped with love →</span>
-                    </div>
-                </div>
-            </div>
+    <button class="category-card" onclick="filterCategory('stationery')">
+      <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600" alt="Stationery">
+      <h3>Stationery</h3>
+      <span>Notes and pens</span>
+    </button>
 
-        </div>
-    </div>
+    <button class="category-card" onclick="filterCategory('balloons')">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600" alt="Balloons">
+      <h3>Balloons</h3>
+      <span>Celebrate in colour</span>
+    </button>
 
+    <button class="category-card" onclick="filterCategory('cakes')">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Cakes">
+      <h3>Cakes</h3>
+      <span>Sweet celebrations</span>
+    </button>
+
+    <button class="category-card" onclick="filterCategory('all')">
+      <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600" alt="Gift collection">
+      <h3>All Gifts</h3>
+      <span>Explore everything</span>
+    </button>
+  </div>
 </section>
 
-<!-- =========================================
-     SHOP BY OCCASION
-========================================= -->
+<!-- SHOP -->
 
-<section class="section occasion-section">
+<section class="section shop-section" id="shop">
+  <div class="section-heading">
+    <span class="eyebrow">THE DORÉ COLLECTION</span>
+    <h2>Gifts Worth Giving</h2>
+    <p>Thoughtful little things that make a big difference.</p>
+  </div>
 
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <div class="eyebrow">Celebrate life's little moments</div>
-            <h2>Gifts for Every <span class="gold-text">Occasion</span></h2>
-            <p>Because every celebration deserves something memorable.</p>
-        </div>
-
-        <div class="occasion-grid">
-
-            <div class="occasion-card" data-occasion="birthday">
-                <div class="occasion-image">
-                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=85" alt="Birthday celebration">
-                </div>
-                <h3>Birthday</h3>
-            </div>
-
-            <div class="occasion-card" data-occasion="anniversary">
-                <div class="occasion-image">
-                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=85" alt="Anniversary celebration">
-                </div>
-                <h3>Anniversary</h3>
-            </div>
-
-            <div class="occasion-card" data-occasion="couple">
-                <div class="occasion-image">
-                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=85" alt="Couple gifts">
-                </div>
-                <h3>For Couples</h3>
-            </div>
-
-            <div class="occasion-card" data-occasion="friendship">
-                <div class="occasion-image">
-                    <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=400&q=85" alt="Friends celebrating">
-                </div>
-                <h3>Friendship</h3>
-            </div>
-
-            <div class="occasion-card" data-occasion="everyday">
-                <div class="occasion-image">
-                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=400&q=85" alt="Special moments">
-                </div>
-                <h3>Just Because</h3>
-            </div>
-
-        </div>
+  <div class="shop-toolbar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCategory('all',this)">All</button>
+      <button class="filter-btn" onclick="filterCategory('flowers',this)">Flowers</button>
+      <button class="filter-btn" onclick="filterCategory('chocolates',this)">Chocolates</button>
+      <button class="filter-btn" onclick="filterCategory('frames',this)">Frames</button>
+      <button class="filter-btn" onclick="filterCategory('mugs',this)">Mugs</button>
+      <button class="filter-btn" onclick="filterCategory('tshirts',this)">T-shirts</button>
+      <button class="filter-btn" onclick="filterCategory('keychains',this)">Keychains</button>
+      <button class="filter-btn" onclick="filterCategory('stationery',this)">Stationery</button>
+      <button class="filter-btn" onclick="filterCategory('balloons',this)">Balloons</button>
+      <button class="filter-btn" onclick="filterCategory('cakes',this)">Cakes</button>
     </div>
 
+    <input
+      type="search"
+      class="search-box"
+      id="searchInput"
+      placeholder="Search for a gift..."
+      oninput="searchProducts()"
+    >
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
 </section>
 
-<!-- =========================================
-     BEST SELLERS
-========================================= -->
+<!-- PERSONALIZATION -->
 
-<section class="section" id="bestsellers">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <div class="eyebrow">Customer favourites</div>
-            <h2>Our Best <span class="gold-text">Sellers</span></h2>
-            <p>Little treasures that have found their way into many hearts.</p>
-        </div>
-
-        <div class="filter-bar">
-
-            <button class="filter-btn active" data-filter="all">All Gifts</button>
-            <button class="filter-btn" data-filter="frames">Photo Frames</button>
-            <button class="filter-btn" data-filter="mugs">Mugs</button>
-            <button class="filter-btn" data-filter="keychains">Keychains</button>
-            <button class="filter-btn" data-filter="albums">Albums</button>
-            <button class="filter-btn" data-filter="hampers">Hampers</button>
-
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-
-        <div class="no-products" id="noProducts">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <p>No products found. Try another search.</p>
-        </div>
-
-    </div>
-
+<section class="personalize-section" id="personalize">
+  <div class="personalize-image"></div>
+  <div class="personalize-content">
+    <span class="eyebrow">A LITTLE MORE PERSONAL</span>
+    <h2>Your Gift.<br>Your Story.</h2>
+    <p>
+      Make your gift truly one of a kind.
+      Add a name, a favourite photograph or a
+      heartfelt message to selected products.
+      Because the most beautiful gifts are personal.
+    </p>
+    <a href="#shop" class="primary-btn">EXPLORE PERSONALIZED GIFTS →</a>
+  </div>
 </section>
 
-<!-- =========================================
-     PERSONALIZED GIFT BANNER
-========================================= -->
-
-<section class="personalize-banner" id="personalized">
-
-    <div class="personalize-image">
-        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85" alt="Personalized gift packaging">
-    </div>
-
-    <div class="personalize-content">
-
-        <div class="eyebrow">A little more personal</div>
-
-        <h2>Not just a gift.<br><span class="gold-text">Your kind of gift.</span></h2>
-
-        <p>
-            Add a name, a date, a favourite photograph or a little
-            message that means everything. We believe the most
-            beautiful gifts are the ones made just for someone.
-        </p>
-
-        <button class="btn" id="customGiftBtn">
-            Personalize Your Gift <i class="fa-solid fa-arrow-right"></i>
-        </button>
-
-    </div>
-
-</section>
-
-<!-- =========================================
-     GIFT HAMPERS
-========================================= -->
-
-<section class="section" id="hampers">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <div class="eyebrow">The art of gifting</div>
-            <h2>Curated with <span class="gold-text">Love</span></h2>
-            <p>Beautifully put together, thoughtfully chosen and ready to surprise.</p>
-        </div>
-
-        <div class="hamper-grid">
-
-            <div class="hamper-card">
-                <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85" alt="Luxury gift hamper">
-                <div class="hamper-content">
-                    <h3>The Golden Box</h3>
-                    <p>An elegant selection of little luxuries, sweet treats and thoughtful surprises.</p>
-                    <a href="#bestsellers" class="btn btn-outline">Explore Gifts</a>
-                </div>
-            </div>
-
-            <div class="hamper-card">
-                <img src="https://images.unsplash.com/photo-1608755728617-aefab37d2edd?auto=format&fit=crop&w=800&q=85" alt="Elegant gift box">
-                <div class="hamper-content">
-                    <h3>The Love Edit</h3>
-                    <p>Romantic keepsakes and meaningful details for the people who mean the most.</p>
-                    <a href="#bestsellers" class="btn btn-outline">Explore Gifts</a>
-                </div>
-            </div>
-
-            <div class="hamper-card">
-                <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=85" alt="Birthday gift hamper">
-                <div class="hamper-content">
-                    <h3>The Celebration Box</h3>
-                    <p>A joyful collection for birthdays, milestones and unforgettable celebrations.</p>
-                    <a href="#bestsellers" class="btn btn-outline">Explore Gifts</a>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-</section>
-
-<!-- =========================================
-     BRAND STORY
-========================================= -->
-
-<section class="story-section" id="story">
-
-    <div class="story-image">
-        <img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1000&q=85" alt="Beautifully wrapped gifts">
-    </div>
-
-    <div class="story-content">
-
-        <div class="eyebrow">A little story about us</div>
-
-        <h2>It's never just<br>about the <span class="gold-text">gift.</span></h2>
-
-        <p>
-            At DORÉ, we believe gifting is an expression of love,
-            gratitude and connection. It's the thought behind the
-            gift, the smile when it's opened and the memory that
-            stays long after the moment has passed.
-        </p>
-
-        <p>
-            Every little detail matters to us. From choosing
-            thoughtful products to creating beautiful packaging,
-            we want every DORÉ experience to feel special.
-        </p>
-
-        <a href="#categories" class="btn">
-            Discover DORÉ <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-    </div>
-
-</section>
-
-<!-- =========================================
-     CUSTOMER REVIEWS
-========================================= -->
-
-<section class="section testimonial-section">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <div class="eyebrow">Kind words, happy hearts</div>
-            <h2>Love Notes from <span class="gold-text">Our Customers</span></h2>
-        </div>
-
-        <div class="testimonial-grid">
-
-            <div class="testimonial">
-                <div class="stars">★★★★★</div>
-                <p>
-                    "The packaging was absolutely beautiful!
-                    I ordered a personalized frame for my best friend
-                    and she couldn't stop smiling."
-                </p>
-                <div class="customer">
-                    Aakriti S.
-                    <small>Verified customer · Kathmandu</small>
-                </div>
-            </div>
-
-            <div class="testimonial">
-                <div class="stars">★★★★★</div>
-                <p>
-                    "Everything felt so premium. The little details,
-                    the wrapping and the gift itself were perfect.
-                    Definitely ordering again!"
-                </p>
-                <div class="customer">
-                    Sushant K.
-                    <small>Verified customer · Pokhara</small>
-                </div>
-            </div>
-
-            <div class="testimonial">
-                <div class="stars">★★★★★</div>
-                <p>
-                    "I wanted something meaningful for our anniversary.
-                    DORÉ made the whole experience easy and special.
-                    Loved every bit of it!"
-                </p>
-                <div class="customer">
-                    Priya R.
-                    <small>Verified customer · Butwal</small>
-                </div>
-            </div>
-
-        </div>
-
-        <p style="text-align:center;font-size:10px;color:var(--muted);margin-top:20px;">
-            Sample demonstration testimonials — replace with genuine customer reviews before launch.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- =========================================
-     INSTAGRAM GALLERY
-========================================= -->
+<!-- BENEFITS -->
 
 <section class="section">
+  <div class="section-heading">
+    <span class="eyebrow">WHY DORÉ</span>
+    <h2>Little Details, Big Feelings</h2>
+  </div>
 
-    <div class="container">
-
-        <div class="section-heading">
-            <div class="eyebrow">Follow the golden moments</div>
-            <h2>Find Us on <span class="gold-text">Instagram</span></h2>
-            <p>Beautiful gifts, thoughtful moments and a little everyday magic.</p>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="gold-text">
-                @dore.gifting
-            </a>
-        </div>
-
+  <div class="benefits">
+    <div class="benefit">
+      <div class="symbol">♡</div>
+      <h3>Thoughtful Gifting</h3>
+      <p>Products selected to make your special people feel appreciated.</p>
     </div>
-
-    <div class="instagram-grid">
-
-        <a href="https://www.instagram.com/" target="_blank" class="instagram-item">
-            <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=450&q=80" alt="Gift inspiration">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.instagram.com/" target="_blank" class="instagram-item">
-            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=450&q=80" alt="Gift box">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.instagram.com/" target="_blank" class="instagram-item">
-            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=450&q=80" alt="Home decor">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.instagram.com/" target="_blank" class="instagram-item">
-            <img src="https://images.unsplash.com/photo-1608755728617-aefab37d2edd?auto=format&fit=crop&w=450&q=80" alt="Gift packaging">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.instagram.com/" target="_blank" class="instagram-item">
-            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=450&q=80" alt="Memory journal">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
+    <div class="benefit">
+      <div class="symbol">✧</div>
+      <h3>Personal Touch</h3>
+      <p>Make selected gifts unique with names, photographs and messages.</p>
     </div>
-
+    <div class="benefit">
+      <div class="symbol">♧</div>
+      <h3>Easy Ordering</h3>
+      <p>Choose your favourite gifts and send your order directly to us.</p>
+    </div>
+  </div>
 </section>
 
-<!-- =========================================
-     NEWSLETTER
-========================================= -->
+<!-- BULK ORDERS -->
 
-<section class="newsletter">
+<section class="bulk-section">
+  <span class="eyebrow">FOR YOUR SPECIAL OCCASIONS</span>
+  <h2>Gifting in Bulk?</h2>
+  <p>
+    Planning a celebration, wedding, office event or party?
+    Contact us for customized gift packages and special
+    bulk-order pricing.
+  </p>
 
-    <div class="container">
+  <div class="bulk-tiers">
+    <div><strong>5%</strong><span>5–9 items</span></div>
+    <div><strong>10%</strong><span>10–19 items</span></div>
+    <div><strong>15%</strong><span>20–49 items</span></div>
+    <div><strong>Custom</strong><span>50+ items</span></div>
+  </div>
 
-        <div class="eyebrow">A little golden note</div>
-
-        <h2>Something lovely is coming.</h2>
-
-        <p>
-            Subscribe for thoughtful gifting ideas, new collections
-            and a little something special from DORÉ.
-        </p>
-
-        <form class="newsletter-form" id="newsletterForm">
-
-            <input
-                type="email"
-                id="newsletterEmail"
-                placeholder="Your email address"
-                required
-            >
-
-            <button type="submit">
-                SUBSCRIBE <i class="fa-solid fa-arrow-right"></i>
-            </button>
-
-        </form>
-
-    </div>
-
+  <a href="#contact" class="light-btn">ASK ABOUT BULK ORDERS</a>
 </section>
 
-<!-- =========================================
-     FOOTER
-========================================= -->
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+  <img
+    class="about-image"
+    src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1000"
+    alt="Beautifully wrapped gifts"
+  >
+
+  <div class="about-text">
+    <span class="eyebrow">A LITTLE ABOUT US</span>
+    <h2>Every Gift Tells a Story.</h2>
+    <p>
+      At DORÉ, we believe that gifting is more than
+      exchanging things. It is about expressing love,
+      celebrating milestones and creating memories.
+    </p>
+    <p>
+      From thoughtful personalized keepsakes to beautiful
+      bouquets and little surprises, we want to help you
+      make ordinary moments feel extraordinary.
+    </p>
+    <p>
+      Whether it is a birthday, an anniversary or simply
+      a day when you want to make someone smile,
+      DORÉ is here to help you celebrate.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+  <span class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+  <h2>Let's Make Someone Smile.</h2>
+  <p>Need help choosing a gift or creating a personalized order?</p>
+  <a href="#" class="primary-btn" id="contactWhatsApp">CHAT WITH US ON WHATSAPP</a>
+</section>
+
+<!-- FOOTER -->
 
 <footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-grid">
-
-            <div class="footer-about">
-
-                <div class="footer-logo">DORÉ</div>
-
-                <p>
-                    Thoughtful gifts. Beautiful memories.
-                    A little golden touch for life's most meaningful moments.
-                </p>
-
-                <div class="socials">
-                    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-
-                    <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-
-                    <a href="https://www.pinterest.com/" target="_blank" aria-label="Pinterest">
-                        <i class="fa-brands fa-pinterest-p"></i>
-                    </a>
-
-                    <a href="https://www.tiktok.com/" target="_blank" aria-label="TikTok">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
-                </div>
-
-            </div>
-
-            <div class="footer-column">
-                <h4>Explore</h4>
-                <a href="#home">Home</a>
-                <a href="#categories">Collections</a>
-                <a href="#bestsellers">Best Sellers</a>
-                <a href="#personalized">Personalized Gifts</a>
-                <a href="#hampers">Gift Hampers</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>Customer Care</h4>
-                <a href="#" id="footerContact">Contact Us</a>
-                <a href="#newsletterForm">Newsletter</a>
-                <a href="#" id="deliveryInfo">Delivery Information</a>
-                <a href="#" id="returnsInfo">Returns & Exchanges</a>
-                <a href="#" id="faqInfo">FAQs</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>Get in Touch</h4>
-                <a href="mailto:hello@dore.com">hello@dore.com</a>
-                <a href="tel:+9779800000000">+977 9800000000</a>
-                <a href="#">Nepal</a>
-                <a href="#" id="footerWhatsApp">WhatsApp Us</a>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <span>© 2026 DORÉ. All rights reserved.</span>
-            <span>Made with ♡ for meaningful moments.</span>
-            <span>Prices displayed in NPR (रु).</span>
-        </div>
-
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="logo">DOR<span>É</span></a>
+      <p>
+        Make Every Moment Golden.
+        Thoughtful gifts, personalized keepsakes
+        and beautiful little surprises.
+      </p>
     </div>
 
+    <div>
+      <h3>Explore</h3>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#shop">Shop All Gifts</a>
+        <a href="#personalize">Personalization</a>
+      </div>
+    </div>
+
+    <div>
+      <h3>Information</h3>
+      <div class="footer-links">
+        <a href="#about">About DORÉ</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#contact">Delivery Enquiries</a>
+        <a href="#contact">Bulk Orders</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2026 DORÉ. ALL RIGHTS RESERVED. MAKE EVERY MOMENT GOLDEN.
+  </div>
 </footer>
 
-<!-- =========================================
-     CART OVERLAY AND DRAWER
-========================================= -->
+<!-- CART -->
 
-<div class="cart-overlay" id="cartOverlay"></div>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
 
 <aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Your Shopping Bag</h2>
+    <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
 
-    <div class="cart-header">
-        <h3>Your Shopping Bag</h3>
-        <button class="close-cart" id="closeCart" aria-label="Close cart">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">Rs. 0</span>
     </div>
-
-    <div class="cart-items" id="cartItems">
-
-        <div class="empty-cart">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <p>Your bag is waiting for something beautiful.</p>
-        </div>
-
-    </div>
-
-    <div class="cart-footer">
-
-        <div class="cart-total">
-            <span>Subtotal</span>
-            <span id="cartSubtotal">NPR 0</span>
-        </div>
-
-        <p style="font-size:10px;color:var(--muted);margin-bottom:15px;">
-            Delivery charges, if applicable, are calculated separately.
-        </p>
-
-        <button class="btn" id="checkoutBtn">
-            Continue to Checkout <i class="fa-solid fa-arrow-right"></i>
-        </button>
-
-    </div>
-
+    <button class="checkout-btn" onclick="checkout()">
+      ORDER THROUGH WHATSAPP →
+    </button>
+  </div>
 </aside>
 
-<!-- =========================================
-     PRODUCT MODAL
-========================================= -->
+<!-- PERSONALIZATION MODAL -->
 
-<div class="modal-overlay" id="productModal">
+<div class="modal" id="personalModal">
+  <div class="modal-box">
+    <button class="close-btn" style="float:right" onclick="closePersonalModal()">×</button>
+    <h2>Make It Personal</h2>
+    <p>Add a name or special message. You can confirm the final design with us on WhatsApp.</p>
 
-    <div class="product-modal">
+    <label for="personalName">Name (optional)</label>
+    <input id="personalName" type="text" placeholder="Enter a name">
 
-        <button class="modal-close" id="closeProductModal">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
+    <label for="personalMessage">Special message (optional)</label>
+    <input id="personalMessage" type="text" placeholder="Write a short message">
 
-        <div class="modal-image">
-            <img src="" id="modalImage" alt="Product">
-        </div>
-
-        <div class="modal-content">
-
-            <div class="product-category" id="modalCategory"></div>
-
-            <h2 id="modalTitle"></h2>
-
-            <p id="modalDescription"></p>
-
-            <div class="modal-price" id="modalPrice"></div>
-
-            <div class="custom-field">
-                <label for="personalizationText">Personalized Message / Name</label>
-                <input type="text" id="personalizationText" placeholder="Enter name or special message">
-            </div>
-
-            <div class="custom-field">
-                <label for="giftNote">Gift Note (Optional)</label>
-                <textarea id="giftNote" rows="3" placeholder="Write a little note..."></textarea>
-            </div>
-
-            <div class="custom-field">
-                <label for="modalQuantity">Quantity</label>
-                <input type="number" id="modalQuantity" value="1" min="1" max="20">
-            </div>
-
-            <button class="btn" id="modalAddCart">
-                Add to Bag <i class="fa-solid fa-bag-shopping"></i>
-            </button>
-
-        </div>
-
-    </div>
-
+    <button class="modal-add" onclick="confirmPersonalization()">
+      ADD TO BAG
+    </button>
+  </div>
 </div>
 
-<!-- =========================================
-     CONTACT MODAL
-========================================= -->
-
-<div class="modal-overlay" id="contactModal">
-
-    <div class="contact-modal">
-
-        <button class="modal-close" id="closeContactModal">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <div class="eyebrow">We'd love to hear from you</div>
-
-        <h2>Let's Talk.</h2>
-
-        <p>Have a question, custom request or something lovely in mind?</p>
-
-        <form id="contactForm">
-
-            <div class="custom-field">
-                <label for="contactName">Your Name</label>
-                <input type="text" id="contactName" required placeholder="Full name">
-            </div>
-
-            <div class="custom-field">
-                <label for="contactEmail">Email Address</label>
-                <input type="email" id="contactEmail" required placeholder="Your email">
-            </div>
-
-            <div class="custom-field">
-                <label for="contactSubject">Subject</label>
-                <select id="contactSubject">
-                    <option>General Enquiry</option>
-                    <option>Custom Gift Request</option>
-                    <option>Order Enquiry</option>
-                    <option>Collaboration</option>
-                </select>
-            </div>
-
-            <div class="custom-field">
-                <label for="contactMessage">Message</label>
-                <textarea id="contactMessage" rows="4" required placeholder="Tell us how we can help..."></textarea>
-            </div>
-
-            <button type="submit" class="btn">
-                Send Message <i class="fa-solid fa-paper-plane"></i>
-            </button>
-
-        </form>
-
-    </div>
-
-</div>
-
-<!-- =========================================
-     TOAST
-========================================= -->
-
-<div class="toast" id="toast"></div>
-
-<button class="back-top" id="backTop" aria-label="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-</button>
-
-<!-- =========================================
-     JAVASCRIPT & JQUERY
-========================================= -->
+<div class="toast" id="toast">Added to your bag!</div>
 
 <script>
+/* ---------------------------------
+   DORÉ STORE SETTINGS
+---------------------------------- */
 
-/* =========================================
-   01. PRODUCT DATABASE
-========================================= */
+// Replace this with your actual WhatsApp number.
+// Use country code and number without + or spaces.
+const WHATSAPP_NUMBER = "977XXXXXXXXXX";
+
+
+/* ---------------------------------
+   PRODUCT COLLECTION
+---------------------------------- */
 
 const products = [
-
-    {
-        id: 1,
-        name: "The Memory Frame",
-        category: "frames",
-        price: 1099,
-        description: "An elegant personalized photo frame to hold your favourite memories. A thoughtful keepsake for someone special.",
-        image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=750&q=85",
-        badge: "Bestseller",
-        occasion: ["birthday","anniversary","couple","friendship"]
-    },
-
-    {
-        {
-  id: 2,
-  name: "Personalized Coffee Mug",
-  image: "https://i.etsystatic.com/15905916/r/il/d80b5f/4476790228/il_570xN.4476790228_rmva.jpg"
-        category: "mugs",
-        price: 699,
-        description: "A custom ceramic mug with a name, photograph or personal message. Made for everyday moments.",
-        badge: "Popular",
-        occasion: ["birthday","friendship","everyday"]
-    },
-
-    {
-        id: 3,
-        name: "Name Initial Keychain",
-        category: "keychains",
-        price: 399,
-        description: "A minimal and meaningful personalized keychain with initials or a special name.",
-        image:"https://i.etsystatic.com/31636787/r/il/dd38f5/4113086760/il_600x600.4113086760_1s04.jpg",
-        badge: "New",
-        occasion: ["birthday","couple","everyday"]
-    },
-
-    {
-        id: 4,
-        name: "Our Story Memory Album",
-        category: "albums",
-        price: 1399,
-        description: "A beautiful album for photographs, handwritten memories and the little stories worth keeping.",
-        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=750&q=85",
-        badge: "Bestseller",
-        occasion: ["anniversary","couple","friendship"]
-    },
-
-    {
-        id: 5,
-        name: "Golden Celebration Hamper",
-        category: "hampers",
-        price: 2499,
-        description: "An elegant gift hamper featuring a thoughtfully curated collection of treats and keepsakes.",
-        image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=750&q=85",
-        badge: "Luxury",
-        occasion: ["birthday","anniversary","everyday"]
-    },
-
-    {
-        id: 6,
-        name: "Forever Us Couple Frame",
-        category: "frames",
-        price: 999,
-        description: "A personalized couple photo frame to celebrate your favourite person and your favourite memories.",
-        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=750&q=85",
-        badge: "Romantic",
-        occasion: ["anniversary","couple"]
-    },
-
-    {
-        id: 7,
-        name: "Little Love Mug Set",
-        category: "mugs",
-        price: 1199,
-        description: "A coordinated pair of ceramic mugs for couples, best friends and coffee-loving people.",
-image: "https://www.prettylittlepersonalised.co.uk/cdn/shop/files/MrMrsHeartMU080.jpg?v=1747598440&width=1946",        badge: "Couple Favourite",
-        occasion: ["anniversary","couple","friendship"]
-    },
-
-
-    {
-        id: 8,
-        name: "The Golden Memories Box",
-        category: "hampers",
-        price: 2999,
-        description: "A beautiful customized gift box filled with meaningful little surprises and thoughtful details.",
-        image: "https://images.unsplash.com/photo-1608755728617-aefab37d2edd?auto=format&fit=crop&w=750&q=85",
-        badge: "Limited Edition",
-        occasion: ["birthday","anniversary","couple"]
-    },
-
-
-    {
-        id: 9,
-        name: "Birthday Surprise Box",
-        category: "hampers",
-        price: 2499,
-        description: "A cheerful birthday surprise with beautiful wrapping and a customizable personal note.",
-        image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=750&q=85",
-        badge: "Birthday Special",
-        occasion: ["birthday"]
-    },
-
-    {
-        id: 11,
-        name: "Personalized Love Keepsake",
-        category: "frames",
-        price: 1199,
-        description: "A thoughtful decorative keepsake personalized with a favourite photograph and meaningful message.",
-        image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=750&q=85",
-        badge: "Special",
-        occasion: ["anniversary","couple","friendship"]
-    }
-   
-{
-  id: 12,
-  name: "Luxury Chocolate Combo",
-  category: "chocolates",
-  price: 1499,
-  image: "https://images.unsplash.com/photo-1548907040-4d42e3f8c8c1?w=800",
-  description: "A beautiful assortment of premium chocolates, perfect for gifting."
-},
-   
-{
-  id: 13,
-  name: "Chocolate Delight Combo",
-  category: "chocolates",
-  price: 599,
-  image: "https://images.unsplash.com/photo-1548907040-4d42e3f8c8c1?w=800",
-  description: "A lovely assortment of chocolates, perfect for birthdays and special moments."
-},
-{
-  id: 14,
-  name: "Healthy Dry Fruits Combo",
-  category: "dryfruits",
-  price: 799,
-  image: "https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=800",
-  description: "A healthy gift pack of almonds, cashews, walnuts and dates."
-},
-{
-  id: 15,
-  name: "Classic Red Rose Bouquet",
-  category: "flowers",
-  price: 699,
-  image: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=800",
-  description: "A beautiful fresh red rose bouquet for birthdays, anniversaries and romantic occasions."
-},
-{
-  id: 16,
-  name: "Movie Night Snacks Hamper",
-  category: "snacks",
-  price: 399,
-  image: "https://images.unsplash.com/photo-1621939514649-280e2aa2f0b5?w=800",
-  description: "A fun snack hamper with popcorn, chips, cookies and tasty treats."
-},
-{
-  id: 17,
-  name: "Personalized Name Notebook",
-  category: "stationery",
-  price: 549,
-  image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=800",
-  description: "A stylish notebook customized with your name."
-},
-{
-  id: 18,
-  name: "Personalized Engraved Pen",
-  category: "stationery",
-  price: 199,
-  image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=800",
-  description: "A beautiful pen personalized with a name or short message."
-},
-{
-  id: 19,
-  name: "Notebook & Pen Gift Set",
-  category: "stationery",
-  price: 699,
-  image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800",
-  description: "A thoughtful notebook and pen gift set for someone special."
-},
-{
-  id: 20,
-  name: "Birthday Celebration Cake",
-  category: "cakes",
-  price: 999,
-  image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
-  description: "A delicious celebration cake for birthdays and special occasions."
-},
-{
-  id: 21,
-  name: "Happy Birthday Balloon Bouquet",
-  category: "balloons",
-  price: 399,
-  image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800",
-  description: "A colorful balloon arrangement to make birthdays extra special."
-}
-
-
-
+  {
+    id: 13,
+    name: "Chocolate Gift Box",
+    category: "chocolates",
+    price: 599,
+    image: "https://images.unsplash.com/photo-1548907040-4d42e3f8c8c1?w=800",
+    description: "A lovely selection of assorted chocolates in beautiful gift packaging.",
+    customizable: false
+  },
+  {
+    id: 14,
+    name: "Fresh Rose Bouquet",
+    category: "flowers",
+    price: 699,
+    image: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=800",
+    description: "A beautiful bouquet of fresh roses, thoughtfully wrapped for gifting.",
+    customizable: false
+  },
+  {
+    id: 15,
+    name: "Personalized Photo Frame",
+    category: "frames",
+    price: 799,
+    image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800",
+    description: "A lovely photo frame customized with your favourite picture and message.",
+    customizable: true
+  },
+  {
+    id: 16,
+    name: "Personalized Ceramic Mug",
+    category: "mugs",
+    price: 399,
+    image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800",
+    description: "A customized ceramic mug with your name, photo or favourite quote.",
+    customizable: true
+  },
+  {
+    id: 17,
+    name: "Customized T-Shirt",
+    category: "tshirts",
+    price: 699,
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",
+    description: "A comfortable T-shirt personalized with your name, photo or design.",
+    customizable: true
+  },
+  {
+    id: 18,
+    name: "Personalized Name Keychain",
+    category: "keychains",
+    price: 199,
+    image: "https://images.unsplash.com/photo-1601655781320-205e34c94eb1?w=800",
+    description: "A cute personalized keychain with a name or initial.",
+    customizable: true
+  },
+  {
+    id: 19,
+    name: "Personalized Notebook",
+    category: "stationery",
+    price: 349,
+    image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=800",
+    description: "A beautiful notebook customized with your name.",
+    customizable: true
+  },
+  {
+    id: 20,
+    name: "Personalized Metal Pen",
+    category: "stationery",
+    price: 249,
+    image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=800",
+    description: "An elegant pen with your name or a short personal message.",
+    customizable: true
+  },
+  {
+    id: 21,
+    name: "Balloon Gift Bouquet",
+    category: "balloons",
+    price: 399,
+    image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800",
+    description: "A colourful balloon arrangement for birthdays and celebrations.",
+    customizable: false
+  },
+  {
+    id: 22,
+    name: "Celebration Cake",
+    category: "cakes",
+    price: 899,
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800",
+    description: "A delicious celebration cake for birthdays, anniversaries and special moments.",
+    customizable: true
+  }
 ];
 
 
-/* =========================================
-   02. APPLICATION STATE
-========================================= */
+/* ---------------------------------
+   STORE STATE
+---------------------------------- */
 
-let cart = JSON.parse(localStorage.getItem("doreCart")) || [];
-
-let activeFilter = "all";
-
-let searchTerm = "";
-
-let selectedProduct = null;
+let cart = [];
+let activeCategory = "all";
+let pendingProduct = null;
 
 
-/* =========================================
-   03. CURRENCY FORMATTER
-========================================= */
+/* ---------------------------------
+   FORMAT PRICE
+---------------------------------- */
 
 function formatPrice(price) {
-
-    return "NPR " + Number(price).toLocaleString("en-IN");
-
+  return "Rs. " + price.toLocaleString("en-IN");
 }
 
 
-/* =========================================
-   04. SAVE CART
-========================================= */
+/* ---------------------------------
+   DISPLAY PRODUCTS
+---------------------------------- */
 
-function saveCart() {
+function renderProducts(list = products) {
+  const grid = document.getElementById("productGrid");
 
-    localStorage.setItem("doreCart", JSON.stringify(cart));
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="no-products">No gifts found. Try another search.</div>';
+    return;
+  }
 
-    updateCartCount();
+  grid.innerHTML = list.map(product => `
+    <article class="product-card">
+      <img
+        class="product-image"
+        src="${product.image}"
+        alt="${product.name}"
+        loading="lazy"
+        onerror="this.src='https://placehold.co/600x650/f0e9e0/49392f?text=DORE+Gift'"
+      >
 
-    renderCart();
+      <div class="product-info">
+        <span class="product-category">${product.category}</span>
+        <h3>${product.name}</h3>
+        <p class="product-description">${product.description}</p>
 
+        <div class="product-bottom">
+          <span class="product-price">${formatPrice(product.price)}</span>
+          <button class="add-btn" onclick="addProduct(${product.id})">
+            ${product.customizable ? "PERSONALIZE + " : "ADD TO BAG +"}
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
 }
 
 
-/* =========================================
-   05. RENDER PRODUCTS
-========================================= */
+/* ---------------------------------
+   FILTER PRODUCTS
+---------------------------------- */
 
-function renderProducts() {
+function filterCategory(category, clickedButton) {
+  activeCategory = category;
 
-    const grid = $("#productGrid");
+  const buttons = document.querySelectorAll(".filter-btn");
+  buttons.forEach(button => button.classList.remove("active"));
 
-    grid.empty();
-
-    let filteredProducts = products.filter(product => {
-
-        const matchesFilter =
-            activeFilter === "all" ||
-            product.category === activeFilter;
-
-        const matchesSearch =
-            product.name.toLowerCase().includes(searchTerm) ||
-            product.description.toLowerCase().includes(searchTerm) ||
-            product.category.toLowerCase().includes(searchTerm);
-
-        return matchesFilter && matchesSearch;
-
+  if (clickedButton) {
+    clickedButton.classList.add("active");
+  } else {
+    buttons.forEach(button => {
+      if (button.getAttribute("onclick").includes("'" + category + "'")) {
+        button.classList.add("active");
+      }
     });
+  }
 
-    $("#noProducts").toggle(filteredProducts.length === 0);
+  const filtered = category === "all"
+    ? products
+    : products.filter(product => product.category === category);
 
-    filteredProducts.forEach(product => {
+  renderProducts(filtered);
 
-        const html = `
+  document.getElementById("searchInput").value = "";
 
-            <article class="product-card">
+  document.getElementById("shop").scrollIntoView({
+    behavior: "smooth"
+  });
+}
 
-                <div class="product-image">
 
-                    <img
-                        src="${product.image}"
-                        alt="${product.name}"
-                        loading="lazy"
-                    >
+/* ---------------------------------
+   SEARCH PRODUCTS
+---------------------------------- */
 
-                    <span class="product-badge">
-                        ${product.badge}
-                    </span>
+function searchProducts() {
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase()
+    .trim();
 
-                    <button
-                        class="product-wishlist"
-                        data-id="${product.id}"
-                        aria-label="Add to wishlist"
-                    >
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
+  let filtered = products.filter(product => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search);
 
-                </div>
+    const matchesCategory =
+      activeCategory === "all" ||
+      product.category === activeCategory;
 
-                <div class="product-info">
+    return matchesSearch && matchesCategory;
+  });
 
-                    <span class="product-category">
-                        ${product.category}
-                    </span>
+  renderProducts(filtered);
+}
 
-                    <h3>${product.name}</h3>
 
-                    <p>${product.description}</p>
+/* ---------------------------------
+   ADD PRODUCTS TO CART
+---------------------------------- */
 
-                    <div class="product-bottom">
+function addProduct(id) {
+  const product = products.find(item => item.id === id);
 
-                        <span class="product-price">
-                            ${formatPrice(product.price)}
-                        </span>
+  if (!product) return;
 
-                        <button
-                            class="add-btn"
-                            data-id="${product.id}"
-                        >
-                            <i class="fa-solid fa-plus"></i>
-                            Add to Bag
-                        </button>
+  if (product.customizable) {
+    pendingProduct = product;
+    document.getElementById("personalModal").classList.add("show");
+  } else {
+    addToCart(product, "", "");
+  }
+}
 
-                    </div>
 
-                </div>
+function confirmPersonalization() {
+  if (!pendingProduct) return;
 
-            </article>
+  const name = document.getElementById("personalName").value.trim();
+  const message = document.getElementById("personalMessage").value.trim();
 
-        `;
+  addToCart(pendingProduct, name, message);
 
-        grid.append(html);
+  closePersonalModal();
 
+  document.getElementById("personalName").value = "";
+  document.getElementById("personalMessage").value = "";
+
+  pendingProduct = null;
+}
+
+
+function closePersonalModal() {
+  document.getElementById("personalModal").classList.remove("show");
+  pendingProduct = null;
+}
+
+
+function addToCart(product, name, message) {
+  const key = product.id + "|" + name + "|" + message;
+
+  const existing = cart.find(item => item.key === key);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      key,
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      customName: name,
+      customMessage: message,
+      quantity: 1
     });
+  }
 
+  updateCart();
+  showToast("Added to your shopping bag!");
 }
 
 
-/* =========================================
-   06. ADD TO CART
-========================================= */
+/* ---------------------------------
+   CART OPERATIONS
+---------------------------------- */
 
-function addToCart(id, quantity = 1, customization = {}) {
+function updateCart() {
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-    const product = products.find(p => p.id === Number(id));
+  document.getElementById("cartCount").textContent = count;
 
-    if (!product) return;
+  const container = document.getElementById("cartItems");
 
-    const existingItem = cart.find(item =>
-        item.id === product.id &&
-        item.customization === customization.personalization
-    );
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="empty-cart">Your shopping bag is empty.<br><br>Find something beautiful to gift.</div>';
+  } else {
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${item.image}" alt="${item.name}">
+        <div>
+          <h4>${item.name}</h4>
+          <p>${formatPrice(item.price)}</p>
+          ${item.customName ? `<small>Name: ${escapeHTML(item.customName)}</small><br>` : ""}
+          ${item.customMessage ? `<small>Message: ${escapeHTML(item.customMessage)}</small><br>` : ""}
 
-    if (existingItem) {
+          <div class="qty-controls">
+            <button onclick="changeQuantity('${item.key}',-1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity('${item.key}',1)">+</button>
+            <button class="remove-item" onclick="removeItem('${item.key}')">Remove</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
 
-        existingItem.quantity += quantity;
+  const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
 
-    } else {
-
-        cart.push({
-
-            id: product.id,
-
-            name: product.name,
-
-            price: product.price,
-
-            image: product.image,
-
-            quantity: quantity,
-
-            customization: customization.personalization || "",
-
-            note: customization.note || ""
-
-        });
-
-    }
-
-    saveCart();
-
-    showToast(product.name + " added to your bag!");
-
+  document.getElementById("cartTotal").textContent = formatPrice(total);
 }
 
 
-/* =========================================
-   07. UPDATE CART COUNT
-========================================= */
-
-function updateCartCount() {
-
-    let count = cart.reduce((total,item) => {
-
-        return total + item.quantity;
-
-    },0);
-
-    $("#cartCount").text(count);
-
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
 
-/* =========================================
-   08. RENDER CART
-========================================= */
+function changeQuantity(key, amount) {
+  const item = cart.find(item => item.key === key);
 
-function renderCart() {
+  if (!item) return;
 
-    const cartContainer = $("#cartItems");
+  item.quantity += amount;
 
-    cartContainer.empty();
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.key !== key);
+  }
 
-    if (cart.length === 0) {
-
-        cartContainer.html(`
-
-            <div class="empty-cart">
-
-                <i class="fa-solid fa-bag-shopping"></i>
-
-                <p>Your bag is waiting for something beautiful.</p>
-
-            </div>
-
-        `);
-
-        $("#cartSubtotal").text(formatPrice(0));
-
-        return;
-
-    }
-
-    let subtotal = 0;
-
-    cart.forEach(item => {
-
-        subtotal += item.price * item.quantity;
-
-        cartContainer.append(`
-
-            <div class="cart-item">
-
-                <img src="${item.image}" alt="${item.name}">
-
-                <div>
-
-                    <h4>${item.name}</h4>
-
-                    <div class="cart-item-price">
-                        ${formatPrice(item.price)}
-                    </div>
-
-                    ${
-                        item.customization
-                        ? `<small>Personalized: ${escapeHTML(item.customization)}</small>`
-                        : ""
-                    }
-
-                    <div class="quantity-control">
-
-                        <button
-                            class="quantity-btn"
-                            data-id="${item.id}"
-                            data-change="-1"
-                            data-custom="${encodeURIComponent(item.customization)}"
-                        >−</button>
-
-                        <span>${item.quantity}</span>
-
-                        <button
-                            class="quantity-btn"
-                            data-id="${item.id}"
-                            data-change="1"
-                            data-custom="${encodeURIComponent(item.customization)}"
-                        >+</button>
-
-                        <button
-                            class="remove-item"
-                            data-id="${item.id}"
-                            data-custom="${encodeURIComponent(item.customization)}"
-                        >
-                            Remove
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        `);
-
-    });
-
-    $("#cartSubtotal").text(formatPrice(subtotal));
-
+  updateCart();
 }
 
 
-/* =========================================
-   09. CHANGE QUANTITY
-========================================= */
-
-function changeQuantity(id, change, customization = "") {
-
-    const item = cart.find(item =>
-
-        item.id === Number(id) &&
-        item.customization === customization
-
-    );
-
-    if (!item) return;
-
-    item.quantity += Number(change);
-
-    if (item.quantity <= 0) {
-
-        cart = cart.filter(i => i !== item);
-
-    }
-
-    saveCart();
-
+function removeItem(key) {
+  cart = cart.filter(item => item.key !== key);
+  updateCart();
 }
 
 
-/* =========================================
-   10. REMOVE ITEM
-========================================= */
-
-function removeFromCart(id, customization = "") {
-
-    cart = cart.filter(item =>
-
-        !(item.id === Number(id) &&
-        item.customization === customization)
-
-    );
-
-    saveCart();
-
-    showToast("Item removed from bag.");
-
-}
-
-
-/* =========================================
-   11. OPEN CART
-========================================= */
+/* ---------------------------------
+   OPEN AND CLOSE CART
+---------------------------------- */
 
 function openCart() {
-
-    $("#cartDrawer").addClass("active");
-
-    $("#cartOverlay").addClass("active");
-
-    $("body").addClass("no-scroll");
-
+  document.getElementById("cartDrawer").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
 }
-
-
-/* =========================================
-   12. CLOSE CART
-========================================= */
 
 function closeCart() {
-
-    $("#cartDrawer").removeClass("active");
-
-    $("#cartOverlay").removeClass("active");
-
-    $("body").removeClass("no-scroll");
-
+  document.getElementById("cartDrawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
 }
 
 
-/* =========================================
-   13. OPEN PRODUCT MODAL
-========================================= */
+/* ---------------------------------
+   WHATSAPP CHECKOUT
+---------------------------------- */
 
-function openProductModal(id) {
+function checkout() {
+  if (cart.length === 0) {
+    showToast("Your shopping bag is empty.");
+    return;
+  }
 
-    const product = products.find(p => p.id === Number(id));
+  if (WHATSAPP_NUMBER.includes("X")) {
+    showToast("Please add your WhatsApp number in the code first.");
+    return;
+  }
 
-    if (!product) return;
+  let message = "Hello DORÉ! I would like to place an order:\n\n";
 
-    selectedProduct = product;
+  cart.forEach((item,index) => {
+    message += `${index + 1}. ${item.name}\n`;
+    message += `Quantity: ${item.quantity}\n`;
+    message += `Price: ${formatPrice(item.price * item.quantity)}\n`;
 
-    $("#modalImage").attr("src",product.image);
+    if (item.customName) {
+      message += `Personalized name: ${item.customName}\n`;
+    }
 
-    $("#modalImage").attr("alt",product.name);
+    if (item.customMessage) {
+      message += `Message: ${item.customMessage}\n`;
+    }
 
-    $("#modalTitle").text(product.name);
+    message += "\n";
+  });
 
-    $("#modalCategory").text(product.category);
+  const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
 
-    $("#modalDescription").text(product.description);
+  message += `Total: ${formatPrice(total)}\n\n`;
+  message += "Please confirm availability, delivery charges and payment details. Thank you!";
 
-    $("#modalPrice").text(formatPrice(product.price));
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
 
-    $("#personalizationText").val("");
-
-    $("#giftNote").val("");
-
-    $("#modalQuantity").val(1);
-
-    $("#productModal").addClass("active");
-
-    $("body").addClass("no-scroll");
-
+  window.open(url, "_blank");
 }
 
 
-/* =========================================
-   14. CLOSE PRODUCT MODAL
-========================================= */
+/* ---------------------------------
+   CONTACT WHATSAPP
+---------------------------------- */
 
-function closeProductModal() {
+document.getElementById("contactWhatsApp").addEventListener("click", function(event) {
+  event.preventDefault();
 
-    $("#productModal").removeClass("active");
+  if (WHATSAPP_NUMBER.includes("X")) {
+    showToast("Please add your WhatsApp number in the code first.");
+    return;
+  }
 
-    $("body").removeClass("no-scroll");
+  const message = encodeURIComponent("Hello DORÉ! I would like to know more about your gifts.");
 
-    selectedProduct = null;
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank");
+});
 
+
+/* ---------------------------------
+   MOBILE MENU
+---------------------------------- */
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
 }
 
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
 
-/* =========================================
-   15. TOAST MESSAGE
-========================================= */
+
+/* ---------------------------------
+   TOAST MESSAGE
+---------------------------------- */
 
 let toastTimeout;
 
 function showToast(message) {
+  const toast = document.getElementById("toast");
 
-    $("#toast").text(message).addClass("show");
+  toast.textContent = message;
+  toast.classList.add("show");
 
-    clearTimeout(toastTimeout);
+  clearTimeout(toastTimeout);
 
-    toastTimeout = setTimeout(() => {
-
-        $("#toast").removeClass("show");
-
-    },2800);
-
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
 }
 
 
-/* =========================================
-   16. ESCAPE USER INPUT
-========================================= */
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, function(char) {
-
-        return {
-
-            "&": "&amp;",
-
-            "<": "&lt;",
-
-            ">": "&gt;",
-
-            '"': "&quot;",
-
-            "'": "&#039;"
-
-        }[char];
-
-    });
-
-}
-
-
-/* =========================================
-   17. MOBILE NAVIGATION
-========================================= */
-
-$("#mobileToggle").on("click",function() {
-
-    $("#navLinks").toggleClass("active");
-
-    const icon = $(this).find("i");
-
-    icon.toggleClass("fa-bars fa-xmark");
-
-});
-
-
-$("#navLinks a").on("click",function() {
-
-    $("#navLinks").removeClass("active");
-
-    $("#mobileToggle i")
-        .removeClass("fa-xmark")
-        .addClass("fa-bars");
-
-});
-
-
-/* =========================================
-   18. SEARCH PANEL
-========================================= */
-
-$("#searchToggle").on("click",function() {
-
-    $("#searchPanel").slideToggle(250);
-
-    setTimeout(() => $("#searchInput").trigger("focus"),250);
-
-});
-
-
-$("#closeSearch").on("click",function() {
-
-    $("#searchPanel").slideUp(250);
-
-});
-
-
-$("#searchInput").on("input",function() {
-
-    searchTerm = $(this).val().toLowerCase().trim();
-
-    activeFilter = "all";
-
-    $(".filter-btn").removeClass("active");
-
-    $('.filter-btn[data-filter="all"]').addClass("active");
-
-    renderProducts();
-
-});
-
-
-/* =========================================
-   19. FILTER BUTTONS
-========================================= */
-
-$(".filter-btn").on("click",function() {
-
-    activeFilter = $(this).data("filter");
-
-    searchTerm = "";
-
-    $("#searchInput").val("");
-
-    $(".filter-btn").removeClass("active");
-
-    $(this).addClass("active");
-
-    renderProducts();
-
-});
-
-
-/* =========================================
-   20. CATEGORY CLICK FILTER
-========================================= */
-
-$(".category-card").on("click",function() {
-
-    activeFilter = $(this).data("filter");
-
-    searchTerm = "";
-
-    $("#searchInput").val("");
-
-    $(".filter-btn").removeClass("active");
-
-    $(`.filter-btn[data-filter="${activeFilter}"]`).addClass("active");
-
-    renderProducts();
-
-    $("html,body").animate({
-
-        scrollTop: $("#bestsellers").offset().top - 90
-
-    },500);
-
-});
-
-
-/* =========================================
-   21. OCCASION FILTER
-========================================= */
-
-$(".occasion-card").on("click",function() {
-
-    const occasion = $(this).data("occasion");
-
-    const matchingProducts = products.filter(product =>
-
-        product.occasion.includes(occasion)
-
-    );
-
-    const grid = $("#productGrid");
-
-    grid.empty();
-
-    matchingProducts.forEach(product => {
-
-        grid.append(`
-
-            <article class="product-card">
-
-                <div class="product-image">
-
-                    <img src="${product.image}" alt="${product.name}">
-
-                    <span class="product-badge">${product.badge}</span>
-
-                </div>
-
-                <div class="product-info">
-
-                    <span class="product-category">${product.category}</span>
-
-                    <h3>${product.name}</h3>
-
-                    <p>${product.description}</p>
-
-                    <div class="product-bottom">
-
-                        <span class="product-price">
-                            ${formatPrice(product.price)}
-                        </span>
-
-                        <button class="add-btn" data-id="${product.id}">
-                            <i class="fa-solid fa-plus"></i> Add to Bag
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-        `);
-
-    });
-
-    $(".filter-btn").removeClass("active");
-
-    $("#noProducts").hide();
-
-    $("html,body").animate({
-
-        scrollTop: $("#bestsellers").offset().top - 90
-
-    },500);
-
-    showToast("Showing gifts for " + occasion + "!");
-
-});
-
-
-/* =========================================
-   22. PRODUCT ADD BUTTON
-========================================= */
-
-$(document).on("click",".add-btn",function() {
-
-    const id = $(this).data("id");
-
-    openProductModal(id);
-
-});
-
-
-/* =========================================
-   23. WISHLIST
-========================================= */
-
-$(document).on("click",".product-wishlist",function() {
-
-    $(this).toggleClass("liked");
-
-    $(this).find("i").toggleClass("fa-regular fa-solid");
-
-    if ($(this).hasClass("liked")) {
-
-        showToast("Added to your favourites ♡");
-
-    } else {
-
-        showToast("Removed from favourites.");
-
-    }
-
-});
-
-
-/* =========================================
-   24. ADD FROM PRODUCT MODAL
-========================================= */
-
-$("#modalAddCart").on("click",function() {
-
-    if (!selectedProduct) return;
-
-    const quantity = Math.max(
-
-        1,
-
-        Math.min(20,Number($("#modalQuantity").val()) || 1)
-
-    );
-
-    const personalization = $("#personalizationText").val().trim();
-
-    const note = $("#giftNote").val().trim();
-
-    addToCart(
-
-        selectedProduct.id,
-
-        quantity,
-
-        {
-
-            personalization: personalization,
-
-            note: note
-
-        }
-
-    );
-
-    closeProductModal();
-
-});
-
-
-/* =========================================
-   25. CART EVENTS
-========================================= */
-
-$("#cartToggle").on("click",openCart);
-
-$("#closeCart").on("click",closeCart);
-
-$("#cartOverlay").on("click",closeCart);
-
-
-$(document).on("click",".quantity-btn",function() {
-
-    const id = $(this).data("id");
-
-    const change = $(this).data("change");
-
-    const customization = decodeURIComponent($(this).attr("data-custom") || "");
-
-    changeQuantity(id,change,customization);
-
-});
-
-
-$(document).on("click",".remove-item",function() {
-
-    const id = $(this).data("id");
-
-    const customization = decodeURIComponent($(this).attr("data-custom") || "");
-
-    removeFromCart(id,customization);
-
-});
-
-
-/* =========================================
-   26. CLOSE PRODUCT MODAL
-========================================= */
-
-$("#closeProductModal").on("click",closeProductModal);
-
-
-$("#productModal").on("click",function(event) {
-
-    if (event.target === this) {
-
-        closeProductModal();
-
-    }
-
-});
-
-
-/* =========================================
-   27. CONTACT MODAL
-========================================= */
-
-function openContactModal() {
-
-    $("#contactModal").addClass("active");
-
-    $("body").addClass("no-scroll");
-
-}
-
-
-function closeContactModal() {
-
-    $("#contactModal").removeClass("active");
-
-    $("body").removeClass("no-scroll");
-
-}
-
-
-$("#contactLink,#footerContact").on("click",function(event) {
-
-    event.preventDefault();
-
-    openContactModal();
-
-});
-
-
-$("#closeContactModal").on("click",closeContactModal);
-
-
-$("#contactModal").on("click",function(event) {
-
-    if (event.target === this) {
-
-        closeContactModal();
-
-    }
-
-});
-
-
-/* =========================================
-   28. CONTACT FORM
-========================================= */
-
-$("#contactForm").on("submit",function(event) {
-
-    event.preventDefault();
-
-    const name = $("#contactName").val().trim();
-
-    const email = $("#contactEmail").val().trim();
-
-    const subject = $("#contactSubject").val();
-
-    const message = $("#contactMessage").val().trim();
-
-    if (!name || !email || !message) {
-
-        showToast("Please complete all required fields.");
-
-        return;
-
-    }
-
-    const mailto =
-
-        "mailto:hello@dore.com" +
-
-        "?subject=" + encodeURIComponent(subject) +
-
-        "&body=" + encodeURIComponent(
-
-            "Name: " + name +
-
-            "\nEmail: " + email +
-
-            "\n\n" + message
-
-        );
-
-    window.location.href = mailto;
-
-    showToast("Opening your email application...");
-
-    closeContactModal();
-
-});
-
-
-/* =========================================
-   29. NEWSLETTER FORM
-========================================= */
-
-$("#newsletterForm").on("submit",function(event) {
-
-    event.preventDefault();
-
-    const email = $("#newsletterEmail").val().trim();
-
-    if (!email) {
-
-        showToast("Please enter your email address.");
-
-        return;
-
-    }
-
-    showToast("Thank you for your interest in DORÉ!");
-
-    $("#newsletterEmail").val("");
-
-});
-
-
-/* =========================================
-   30. PERSONALIZED GIFT CTA
-========================================= */
-
-$("#customGiftBtn").on("click",function() {
-
-    openContactModal();
-
-    $("#contactSubject").val("Custom Gift Request");
-
-    $("#contactMessage").val(
-
-        "Hello DORÉ! I would love to create a personalized gift. Here are my ideas: "
-
-    );
-
-});
-
-
-/* =========================================
-   31. CHECKOUT DEMONSTRATION
-========================================= */
-
-$("#checkoutBtn").on("click",function() {
-
-    if (cart.length === 0) {
-
-        showToast("Your shopping bag is empty.");
-
-        return;
-
-    }
-
-    let total = cart.reduce((sum,item) => {
-
-        return sum + item.price * item.quantity;
-
-    },0);
-
-    let orderSummary = cart.map(item => {
-
-        return (
-
-            item.name +
-
-            " x " + item.quantity +
-
-            " = " + formatPrice(item.price * item.quantity)
-
-        );
-
-    }).join("\n");
-
-    const message =
-
-        "Hello DORÉ! I would like to place an order.\n\n" +
-
-        orderSummary +
-
-        "\n\nSubtotal: " + formatPrice(total) +
-
-        "\n\nPlease let me know how to proceed with payment and delivery.";
-
-    const whatsappNumber = "9779800000000";
-
-    const whatsappURL =
-
-        "https://wa.me/" +
-
-        whatsappNumber +
-
-        "?text=" + encodeURIComponent(message);
-
-    window.open(whatsappURL,"_blank");
-
-});
-
-
-/* =========================================
-   32. DELIVERY INFORMATION
-========================================= */
-
-$("#deliveryInfo").on("click",function(event) {
-
-    event.preventDefault();
-
-    showToast("Delivery details can be confirmed when placing an order.");
-
-});
-
-
-/* =========================================
-   33. RETURNS INFORMATION
-========================================= */
-
-$("#returnsInfo").on("click",function(event) {
-
-    event.preventDefault();
-
-    showToast("Please contact us for return and exchange enquiries.");
-
-});
-
-
-/* =========================================
-   34. FAQ
-========================================= */
-
-$("#faqInfo").on("click",function(event) {
-
-    event.preventDefault();
-
-    alert(
-
-        "DORÉ – Frequently Asked Questions\n\n" +
-
-        "1. Can I personalize my gifts?\n" +
-
-        "Yes! Add a name or message using the product customization form.\n\n" +
-
-        "2. Do you deliver across Nepal?\n" +
-
-        "Delivery arrangements can be confirmed when ordering.\n\n" +
-
-        "3. How do I place an order?\n" +
-
-        "Add products to your bag and continue using the WhatsApp demonstration checkout.\n\n" +
-
-        "4. Can I request a custom hamper?\n" +
-
-        "Yes! Contact us with your ideas."
-
-    );
-
-});
-
-
-/* =========================================
-   35. WHATSAPP CONTACT
-========================================= */
-
-$("#footerWhatsApp").on("click",function(event) {
-
-    event.preventDefault();
-
-    window.open(
-
-        "https://wa.me/9779800000000?text=" +
-
-        encodeURIComponent("Hello DORÉ! I would like to know more about your gifts."),
-
-        "_blank"
-
-    );
-
-});
-
-
-/* =========================================
-   36. BACK TO TOP
-========================================= */
-
-$(window).on("scroll",function() {
-
-    if ($(this).scrollTop() > 450) {
-
-        $("#backTop").fadeIn();
-
-    } else {
-
-        $("#backTop").fadeOut();
-
-    }
-
-});
-
-
-$("#backTop").on("click",function() {
-
-    $("html,body").animate({
-
-        scrollTop: 0
-
-    },600);
-
-});
-
-
-/* =========================================
-   37. REVEAL ANIMATIONS
-========================================= */
-
-function revealElements() {
-
-    $(".reveal").each(function() {
-
-        const elementTop = $(this).offset().top;
-
-        const windowBottom = $(window).scrollTop() + $(window).height();
-
-        if (windowBottom > elementTop + 50) {
-
-            $(this).addClass("visible");
-
-        }
-
-    });
-
-}
-
-
-$(window).on("scroll",revealElements);
-
-
-/* =========================================
-   38. KEYBOARD ACCESSIBILITY
-========================================= */
-
-$(document).on("keydown",function(event) {
-
-    if (event.key === "Escape") {
-
-        closeCart();
-
-        closeProductModal();
-
-        closeContactModal();
-
-        $("#searchPanel").slideUp(150);
-
-    }
-
-});
-
-
-/* =========================================
-   39. IMAGE ERROR HANDLING
-========================================= */
-
-$(document).on("error","img",function() {
-
-    $(this).attr(
-
-        "src",
-
-        "https://placehold.co/600x600/F4EEE4/675044?text=DORE+Gift"
-
-    );
-
-});
-
-
-/* =========================================
-   40. INITIALIZE WEBSITE
-========================================= */
-
-$(document).ready(function() {
-
-    renderProducts();
-
-    renderCart();
-
-    updateCartCount();
-
-    revealElements();
-
-    console.log("DORÉ website successfully initialized.");
-
-});
-
+/* ---------------------------------
+   INITIALIZE STORE
+---------------------------------- */
+
+renderProducts();
+updateCart();
 
 </script>
 
